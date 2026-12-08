@@ -1,56 +1,108 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, projects } from '../data/site';
+import { site, expertise, work } from '../data/site';
 
 const year = new Date().getFullYear();
+const initials = site.name
+  .split(' ')
+  .map((w) => w[0])
+  .join('');
 ---
 
 <Base title={`${site.name} — ${site.role}`} description={site.tagline}>
-  <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow">{site.role}</p>
+  <nav class="nav wrap" aria-label="Main">
+    <a class="mark" href="/">{site.name}</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero wrap">
+    <div class="hero-text">
+      <p class="kicker">{site.role} · {site.organisation}</p>
       <h1>{site.name}</h1>
       <p class="lede">{site.tagline}</p>
       <a class="button" href={`mailto:${site.email}`}>Get in touch</a>
     </div>
+    <figure class="portrait">
+      {
+        site.photo ? (
+          <img src={site.photo} alt={`Portrait of ${site.name}`} width="600" height="750" />
+        ) : (
+          <div class="portrait-empty" aria-hidden="true">{initials}</div>
+        )
+      }
+    </figure>
   </header>
 
   <main>
-    <section class="wrap about" aria-labelledby="about-heading">
-      <h2 id="about-heading">About</h2>
-      {site.about.map((para) => <p>{para}</p>)}
+    <section id="about" class="section wrap">
+      <p class="num">01</p>
+      <div>
+        <h2>About</h2>
+        {site.about.map((para) => <p class="body">{para}</p>)}
+      </div>
     </section>
 
-    <section class="wrap" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Projects</h2>
-      <ul class="projects">
-        {
-          projects.map((p) => (
-            <li class="card">
-              <p class="label">{p.label}</p>
-              <h3>{p.title}</h3>
-              <p>{p.description}</p>
-              {p.link && (
-                <a href={p.link.href} rel="noopener">
-                  {p.link.text} →
-                </a>
-              )}
-            </li>
-          ))
-        }
-      </ul>
+    <section id="expertise" class="section wrap">
+      <p class="num">02</p>
+      <div>
+        <h2>Expertise</h2>
+        <ul class="grid">
+          {
+            expertise.map((e) => (
+              <li>
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </section>
 
-    <section class="wrap contact" aria-labelledby="contact-heading">
-      <h2 id="contact-heading">Contact</h2>
-      <p>
-        The best way to reach me is by email:
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-      </p>
+    <section id="work" class="section wrap">
+      <p class="num">03</p>
+      <div>
+        <h2>Selected work</h2>
+        <ol class="work">
+          {
+            work.map((w) => (
+              <li>
+                <p class="label">{w.label}</p>
+                <h3>{w.title}</h3>
+                <p>{w.description}</p>
+                {w.link && (
+                  <a href={w.link.href} rel="noopener">
+                    {w.link.text} →
+                  </a>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="section wrap">
+        <p class="num">04</p>
+        <div>
+          <h2>Contact</h2>
+          <p class="body">
+            For collaborations, enquiries about SmallCMS, or talks and visits, please get in touch.
+          </p>
+          <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="wrap footer">
-    <p>© {year} {site.name}. {site.disclaimer}</p>
+  <footer class="footer wrap">
+    <p>© {year} {site.name}</p>
+    <p>{site.disclaimer}</p>
   </footer>
 </Base>

@@ -4,42 +4,72 @@
 export const site = {
   name: 'Craig Henty',
   role: 'Head of Historic Collections',
+  organisation: 'London Ambulance Service NHS Trust',
   tagline:
-    'I look after the history of London’s ambulance service — and build practical tools that help small museums look after theirs.',
+    'Caring for the history of London’s ambulance service, and building practical tools that help small museums care for theirs.',
   email: 'craig@craighenty.com',
+  // Put a photo called portrait.jpg in the /public folder, then set this to '/portrait.jpg'.
+  // It is shown in black and white automatically.
+  photo: null as string | null,
   about: [
-    'I run the historic collection at London Ambulance Service NHS Trust: the objects, vehicles, photographs and records that tell the story of emergency care in the capital.',
-    'Working as a team of one has taught me to make the most of simple tools. Along the way I’ve built software, publications and learning resources — some for my own work, some to share with others in the heritage sector.',
+    'I lead the historic collection at London Ambulance Service NHS Trust — the vehicles, equipment, photographs and records that tell the story of emergency care in the capital.',
+    'Running the collection single-handed has shaped how I work: clear documentation, simple systems that last, and a focus on getting the collection seen and used. Alongside my role I develop software, publications and learning resources for the wider heritage sector.',
   ],
-  // Views are my own — handy line if you mention your employer.
   disclaimer: 'Views expressed here are my own.',
 };
 
+export const expertise: { title: string; text: string }[] = [
+  {
+    title: 'Collections management',
+    text: 'Care, storage and documentation of a working-history collection, from small objects to historic vehicles.',
+  },
+  {
+    title: 'Documentation & standards',
+    text: 'Spectrum-based procedures, numbering and cataloguing, and the policies that underpin Museum Accreditation.',
+  },
+  {
+    title: 'Exhibitions & interpretation',
+    text: 'Turning archives and objects into stories that public audiences understand and remember.',
+  },
+  {
+    title: 'Digital tools',
+    text: 'Designing catalogues, trackers and software that let small teams do more with what they already have.',
+  },
+  {
+    title: 'Learning & engagement',
+    text: 'Puzzle-based and hands-on resources that bring history to new audiences, including young people.',
+  },
+  {
+    title: 'Governance',
+    text: 'Building the policies, plans and reporting that give a collection a secure long-term future.',
+  },
+];
+
 export type Project = {
   title: string;
-  label: string; // small tag above the title
+  label: string;
   description: string;
   link?: { text: string; href: string };
 };
 
-export const projects: Project[] = [
+export const work: Project[] = [
   {
     title: 'SmallCMS',
-    label: 'Free museum software',
+    label: 'Free software · 2026',
     description:
-      'A collection management system for small museums, created with Luke Grey. It runs on the computers you already have — Mac or Windows, from a network drive, the cloud or a USB stick — with training and manuals in one place.',
-    link: { text: 'Download SmallCMS', href: 'https://github.com/7hc5w9yt4r-dev/smallcms' },
+      'A collection management system for small museums, co-created with Luke Grey. It runs on the computers a museum already has — Mac or Windows, from a network drive, the cloud or a USB stick — with training and manuals in one place.',
+    link: { text: 'View SmallCMS', href: 'https://github.com/7hc5w9yt4r-dev/smallcms' },
+  },
+  {
+    title: '999 at 90',
+    label: 'Exhibition · 2027',
+    description:
+      'An exhibition marking ninety years of the 999 emergency number on 30 June 2027, told through the facts and figures of London’s ambulance service.',
   },
   {
     title: 'Escape the Ambulance Archive',
-    label: 'Coming soon',
+    label: 'Publication · Coming soon',
     description:
       'An escape room puzzle book drawn from the history of London’s ambulance service, for anyone aged 10 and up.',
-  },
-  {
-    title: 'Motorcycle tools',
-    label: 'Personal projects',
-    description:
-      'Apps I’ve built for my own BMW R 1250 GS Adventure: a maintenance tracker and an interactive wiring diagram viewer.',
   },
 ];
