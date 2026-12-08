@@ -10,7 +10,7 @@ export const site = {
   email: 'craig@craighenty.com',
   // Put a photo called portrait.jpg in the /public folder, then set this to '/portrait.jpg'.
   // It is shown in black and white automatically.
-  photo: null as string | null,
+  photo: '/portrait.jpg' as string | null,
   about: [
     'I lead the historic collection at London Ambulance Service NHS Trust — the vehicles, equipment, photographs and records that tell the story of emergency care in the capital.',
     'Running the collection single-handed has shaped how I work: clear documentation, simple systems that last, and a focus on getting the collection seen and used. Alongside my role I develop software, publications and learning resources for the wider heritage sector.',
