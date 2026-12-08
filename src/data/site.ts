@@ -6,7 +6,7 @@ export const site = {
   role: 'Head of Historic Collections',
   organisation: 'London Ambulance Service',
   tagline: 'Thirty years in emergency care. Now I look after the ambulance service’s history.',
-  email: 'craig@craighenty.com',
+  email: 'craig@hentys.uk',
   // A photo in /public. Set to null to hide it.
   photo: '/portrait.jpg' as string | null,
   about: [
