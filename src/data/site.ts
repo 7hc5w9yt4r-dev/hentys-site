@@ -44,13 +44,9 @@ export const work: Project[] = [
     link: { text: 'Have a look', href: 'https://github.com/7hc5w9yt4r-dev/smallcms' },
   },
   {
-    title: '999 at 90',
-    label: 'Exhibition · June 2027',
-    description: 'An exhibition for the 90th anniversary of the 999 emergency number.',
-  },
-  {
-    title: 'Escape the Ambulance Archive',
-    label: 'Book · Coming soon',
-    description: 'A puzzle book based on ambulance history, for ages 10 and up.',
+    title: 'Motorcycle diagnostics',
+    label: 'Mechanics',
+    description:
+      'I’m a competent mechanic, happy using an oscilloscope to track down engine and control faults, particularly on motorcycles. I’ve also built my own maintenance tracker and an interactive wiring diagram viewer for my bike.',
   },
 ];
