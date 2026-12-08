@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, expertise, work } from '../data/site';
+import { site, doing, work } from '../data/site';
 
 const year = new Date().getFullYear();
 const initials = site.name
@@ -14,7 +14,7 @@ const initials = site.name
     <a class="mark" href="/">{site.name}</a>
     <ul>
       <li><a href="#about">About</a></li>
-      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#doing">What I do</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -47,19 +47,12 @@ const initials = site.name
       </div>
     </section>
 
-    <section id="expertise" class="section wrap">
+    <section id="doing" class="section wrap">
       <p class="num">02</p>
       <div>
-        <h2>Expertise</h2>
-        <ul class="grid">
-          {
-            expertise.map((e) => (
-              <li>
-                <h3>{e.title}</h3>
-                <p>{e.text}</p>
-              </li>
-            ))
-          }
+        <h2>What I do</h2>
+        <ul class="doing">
+          {doing.map((d) => <li>{d}</li>)}
         </ul>
       </div>
     </section>
@@ -93,7 +86,7 @@ const initials = site.name
         <div>
           <h2>Contact</h2>
           <p class="body">
-            For collaborations, enquiries about SmallCMS, or talks and visits, please get in touch.
+            Questions about SmallCMS, the book, or ambulance history — drop me a line.
           </p>
           <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
         </div>

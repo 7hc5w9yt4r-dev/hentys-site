@@ -4,45 +4,25 @@
 export const site = {
   name: 'Craig Henty',
   role: 'Head of Historic Collections',
-  organisation: 'London Ambulance Service NHS Trust',
-  tagline:
-    'Caring for the history of London’s ambulance service, and building practical tools that help small museums care for theirs.',
+  organisation: 'London Ambulance Service',
+  tagline: 'Thirty-odd years in emergency care. Now I look after the ambulance service’s history.',
   email: 'craig@craighenty.com',
-  // Put a photo called portrait.jpg in the /public folder, then set this to '/portrait.jpg'.
-  // It is shown in black and white automatically.
+  // A photo in /public. Set to null to hide it.
   photo: '/portrait.jpg' as string | null,
   about: [
-    'I lead the historic collection at London Ambulance Service NHS Trust — the vehicles, equipment, photographs and records that tell the story of emergency care in the capital.',
-    'Running the collection single-handed has shaped how I work: clear documentation, simple systems that last, and a focus on getting the collection seen and used. Alongside my role I develop software, publications and learning resources for the wider heritage sector.',
+    'I look after the historic collection at London Ambulance Service: the vehicles, equipment, photographs and paperwork that show how the service has worked over the years.',
+    'I came to it from the road. I spent eight years as an army medic, then 26 years as an EMT on London’s 999 ambulances, so I know the job the collection is about.',
+    'I run the collection on my own, which means doing a bit of everything — and building my own tools when the right ones don’t exist.',
   ],
   disclaimer: 'Views expressed here are my own.',
 };
 
-export const expertise: { title: string; text: string }[] = [
-  {
-    title: 'Collections management',
-    text: 'Care, storage and documentation of a working-history collection, from small objects to historic vehicles.',
-  },
-  {
-    title: 'Documentation & standards',
-    text: 'Spectrum-based procedures, numbering and cataloguing, and the policies that underpin Museum Accreditation.',
-  },
-  {
-    title: 'Exhibitions & interpretation',
-    text: 'Turning archives and objects into stories that public audiences understand and remember.',
-  },
-  {
-    title: 'Digital tools',
-    text: 'Designing catalogues, trackers and software that let small teams do more with what they already have.',
-  },
-  {
-    title: 'Learning & engagement',
-    text: 'Puzzle-based and hands-on resources that bring history to new audiences, including young people.',
-  },
-  {
-    title: 'Governance',
-    text: 'Building the policies, plans and reporting that give a collection a secure long-term future.',
-  },
+// "What I do" — keep these short and plain.
+export const doing: string[] = [
+  'Look after the collection: storing it, caring for it and keeping track of what we have.',
+  'Catalogue it properly, and work towards Museum Accreditation.',
+  'Answer questions from staff, families and researchers about the service’s past.',
+  'Build simple software to make all that easier, and share it with other small museums.',
 ];
 
 export type Project = {
@@ -55,21 +35,19 @@ export type Project = {
 export const work: Project[] = [
   {
     title: 'SmallCMS',
-    label: 'Free software · 2026',
+    label: 'Free software',
     description:
-      'A collection management system for small museums, co-created with Luke Grey. It runs on the computers a museum already has — Mac or Windows, from a network drive, the cloud or a USB stick — with training and manuals in one place.',
-    link: { text: 'View SmallCMS', href: 'https://github.com/7hc5w9yt4r-dev/smallcms' },
+      'Software for small museums to catalogue their collections, built with Luke Grey. It runs on ordinary computers, even from a USB stick.',
+    link: { text: 'Have a look', href: 'https://github.com/7hc5w9yt4r-dev/smallcms' },
   },
   {
     title: '999 at 90',
-    label: 'Exhibition · 2027',
-    description:
-      'An exhibition marking ninety years of the 999 emergency number on 30 June 2027, told through the facts and figures of London’s ambulance service.',
+    label: 'Exhibition · June 2027',
+    description: 'An exhibition for the 90th anniversary of the 999 emergency number.',
   },
   {
     title: 'Escape the Ambulance Archive',
-    label: 'Publication · Coming soon',
-    description:
-      'An escape room puzzle book drawn from the history of London’s ambulance service, for anyone aged 10 and up.',
+    label: 'Book · Coming soon',
+    description: 'A puzzle book based on ambulance history, for ages 10 and up.',
   },
 ];
