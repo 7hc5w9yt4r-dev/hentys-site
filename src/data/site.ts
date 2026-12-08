@@ -12,7 +12,7 @@ export const site = {
   about: [
     'I look after the historic collection at London Ambulance Service: the vehicles, equipment, photographs and paperwork that show how the service has worked over the years.',
     'I came to it from the road. I spent eight years as an army medic, then 26 years as an EMT on London’s 999 ambulances, so I know the job the collection is about.',
-    'I report to an executive director, manage the collection’s budget, lead a team of 21 volunteers and work with outside partners and funders. I also build my own tools when the right ones don’t exist.',
+    'I report to an executive director, manage the collection’s budget, lead a team of 21 volunteers and work with outside partners and funders. I also design the collection’s display and digital media in InDesign and Photoshop, and build my own tools when the right ones don’t exist.',
     'Away from work I’m a competent mechanic, happy using an oscilloscope to diagnose engine and control faults, particularly on motorcycles.',
   ],
   stats: [
