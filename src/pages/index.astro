@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, projects } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<Base title={`${site.name} — ${site.role}`} description={site.tagline}>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">{site.role}</p>
+      <h1>{site.name}</h1>
+      <p class="lede">{site.tagline}</p>
+      <a class="button" href={`mailto:${site.email}`}>Get in touch</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap about" aria-labelledby="about-heading">
+      <h2 id="about-heading">About</h2>
+      {site.about.map((para) => <p>{para}</p>)}
+    </section>
+
+    <section class="wrap" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Projects</h2>
+      <ul class="projects">
+        {
+          projects.map((p) => (
+            <li class="card">
+              <p class="label">{p.label}</p>
+              <h3>{p.title}</h3>
+              <p>{p.description}</p>
+              {p.link && (
+                <a href={p.link.href} rel="noopener">
+                  {p.link.text} →
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="wrap contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact</h2>
+      <p>
+        The best way to reach me is by email:
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>© {year} {site.name}. {site.disclaimer}</p>
+  </footer>
+</Base>

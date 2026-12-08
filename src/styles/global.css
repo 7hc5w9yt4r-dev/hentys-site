@@ -1,0 +1,115 @@
+:root {
+  --ink: #1d2422;
+  --muted: #5b6662;
+  --paper: #f7f3ec;
+  --card: #ffffff;
+  --line: #e3ddd2;
+  --green: #1f3a34;
+  --accent: #b5452f;
+  --serif: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #ece7de;
+    --muted: #a9b2ae;
+    --paper: #151a19;
+    --card: #1d2423;
+    --line: #2d3634;
+    --accent: #e07a62;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 17px/1.65 var(--sans);
+}
+
+.wrap {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.2; }
+
+a { color: var(--accent); text-underline-offset: 3px; }
+
+/* Hero */
+.hero {
+  background: var(--green);
+  color: #f4efe6;
+  padding: 4.5rem 0 4rem;
+}
+.hero h1 { font-size: clamp(2.6rem, 8vw, 4rem); margin: 0.2rem 0 1rem; }
+.eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.lede { font-size: 1.15rem; max-width: 34rem; opacity: 0.92; margin: 0 0 2rem; }
+.button {
+  display: inline-block;
+  background: #f4efe6;
+  color: var(--green);
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.button:hover { background: #fff; }
+
+/* Sections */
+main section { padding: 3rem 1.25rem 0; }
+main h2 {
+  font-size: 1.7rem;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.projects {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.25rem 1.4rem;
+}
+.card h3 { font-size: 1.35rem; margin: 0.15rem 0 0.5rem; }
+.card p { margin: 0 0 0.75rem; }
+.card p:last-child { margin-bottom: 0; }
+.label {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 !important;
+}
+.card a { font-weight: 600; text-decoration: none; }
+.card a:hover { text-decoration: underline; }
+
+.footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.notfound { padding-top: 5rem; padding-bottom: 5rem; }
