@@ -17,7 +17,7 @@ export const site = {
   ],
   stats: [
     { value: '21', label: 'volunteers managed' },
-    { value: '2,600', label: 'items catalogued' },
+    { value: '2,600', label: 'of ~7,000 items catalogued' },
     { value: '~20', label: 'historic vehicles' },
     { value: '~30', label: 'research enquiries a year' },
   ],
