@@ -44,6 +44,16 @@ const initials = site.name
       <div>
         <h2>About</h2>
         {site.about.map((para) => <p class="body">{para}</p>)}
+        <ul class="stats">
+          {
+            site.stats.map((s) => (
+              <li>
+                <span class="stat">{s.value}</span>
+                {s.label}
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </section>
 

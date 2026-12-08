@@ -5,14 +5,20 @@ export const site = {
   name: 'Craig Henty',
   role: 'Head of Historic Collections',
   organisation: 'London Ambulance Service',
-  tagline: 'Thirty-odd years in emergency care. Now I look after the ambulance service’s history.',
+  tagline: 'Thirty years in emergency care. Now I look after the ambulance service’s history.',
   email: 'craig@craighenty.com',
   // A photo in /public. Set to null to hide it.
   photo: '/portrait.jpg' as string | null,
   about: [
     'I look after the historic collection at London Ambulance Service: the vehicles, equipment, photographs and paperwork that show how the service has worked over the years.',
     'I came to it from the road. I spent eight years as an army medic, then 26 years as an EMT on London’s 999 ambulances, so I know the job the collection is about.',
-    'I run the collection on my own, which means doing a bit of everything — and building my own tools when the right ones don’t exist.',
+    'I lead a team of 21 volunteers, and build my own tools when the right ones don’t exist.',
+    'Away from work I’m a competent mechanic, happy using an oscilloscope to diagnose engine and control faults, particularly on motorcycles.',
+  ],
+  stats: [
+    { value: '21', label: 'volunteers managed' },
+    { value: '2,600', label: 'items catalogued' },
+    { value: '~30', label: 'research enquiries a year' },
   ],
   disclaimer: 'Views expressed here are my own.',
 };
@@ -42,11 +48,5 @@ export const work: Project[] = [
     description:
       'Software for small museums to catalogue their collections, built with Luke Grey. It runs on ordinary computers, even from a USB stick.',
     link: { text: 'Have a look', href: 'https://github.com/7hc5w9yt4r-dev/smallcms' },
-  },
-  {
-    title: 'Motorcycle diagnostics',
-    label: 'Mechanics',
-    description:
-      'I’m a competent mechanic, happy using an oscilloscope to track down engine and control faults, particularly on motorcycles. I’ve also built my own maintenance tracker and an interactive wiring diagram viewer for my bike.',
   },
 ];
