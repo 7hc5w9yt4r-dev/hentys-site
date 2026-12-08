@@ -17,13 +17,16 @@ export const site = {
   disclaimer: 'Views expressed here are my own.',
 };
 
-// "What I do" — keep these short and plain.
-export const doing: string[] = [
-  'Look after the collection: storing it, caring for it and keeping track of what we have.',
-  'Catalogue it properly, and work towards Museum Accreditation.',
-  'Answer questions from staff, families and researchers about the service’s past.',
-  'Build simple software to make all that easier, and share it with other small museums.',
+// Career, most recent first.
+export const experience: { years: string; role: string; where: string }[] = [
+  { years: '2022 – now', role: 'Head of Historic Collections', where: 'London Ambulance Service' },
+  { years: '1996 – 2022', role: 'Emergency Medical Technician, 999 frontline and first response car', where: 'London Ambulance Service' },
+  { years: '1995 – 1996', role: 'Security', where: 'Selfridges' },
+  { years: '1987 – 1995', role: 'Combat Medic, then Environmental Health Technician', where: 'Royal Army Medical Corps' },
 ];
+
+// Put your CV in /public as craig-henty-cv.pdf, then set this to '/craig-henty-cv.pdf'.
+export const cv: string | null = null;
 
 export type Project = {
   title: string;

@@ -144,8 +144,13 @@ a { color: var(--black); }
 .grid h3 { font-size: 1.35rem; margin-bottom: 0.5rem; }
 .grid p { margin: 0; color: var(--grey); font-size: 0.93rem; }
 
-.doing { list-style: none; padding: 0; margin: 0; max-width: 40rem; border-top: 1px solid var(--black); }
-.doing li { padding: 1rem 0; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
+.career { list-style: none; padding: 0; margin: 0; max-width: 44rem; border-top: 1px solid var(--black); }
+.career li { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.career strong { font-weight: 500; color: var(--black); }
+.years { font-size: 0.8rem; letter-spacing: 0.08em; color: var(--grey); padding-top: 0.2rem; }
+.cv { margin-top: 1.75rem; }
+.cv a { color: #fff; font-size: 0.75rem; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid #fff; padding-bottom: 2px; }
+@media (max-width: 760px) { .career li { grid-template-columns: 1fr; gap: 0.2rem; } }
 
 .work { list-style: none; padding: 0; margin: 0; }
 .work li {
