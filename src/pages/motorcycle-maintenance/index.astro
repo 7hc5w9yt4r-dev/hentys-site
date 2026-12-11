@@ -10,6 +10,7 @@ const desktop = update.desktop ?? {};
 const mac = desktop.mac;
 const win = desktop.windows;
 const iphone = update.iphone ?? {};
+const donate = update.donate?.url?.startsWith('https://') ? update.donate.url : '';
 const kb = (n) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.round(n / 1024)} KB`);
 const released = desktop.released
   ? new Date(desktop.released + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
@@ -195,6 +196,13 @@ const year = new Date().getFullYear();
           </article>
         </div>
 
+        {donate && (
+          <div class="mm-support">
+            <p><b>Free to use.</b> If it’s useful to you and you’d like to say thanks, you can make a donation — it’s never expected.</p>
+            <a class="mm-support-btn" href={donate} target="_blank" rel="noopener">♥ Support the app</a>
+          </div>
+        )}
+
         <p class="mm-get-foot">Found a problem or have an idea? Email <a href={testMail('Feedback')}>{site.email}</a>. Your bikes and records stay on your own devices — the apps only check this website for new versions.</p>
       </div>
     </section>
@@ -320,6 +328,10 @@ const year = new Date().getFullYear();
   .mm-rec { display: none; position: absolute; top: -13px; left: 20px; background: var(--ok); color: #fff; font-size: 13px; font-weight: 700; padding: 3px 12px; border-radius: 999px; }
   .mm-pc-rec { border-color: #47cd89; }
   .mm-pc-rec .mm-rec { display: inline-block; }
+  .mm-support { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; max-width: 760px; margin: 34px auto 0; padding: 16px 22px; border-radius: 14px; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18); }
+  .mm-support p { margin: 0; max-width: 520px; text-align: left; font-size: 15px; }
+  .mm .mm-support-btn { flex: none; padding: 10px 18px; border-radius: 10px; background: #fff; color: #b42318; font-weight: 700; text-decoration: none; font-size: 15px; }
+  .mm .mm-support-btn:hover { background: #fef3f2; }
   .mm-get-foot { max-width: 680px; margin: 30px auto 0; font-size: 15px; }
   .mm-get-foot a { color: #fff; }
 
