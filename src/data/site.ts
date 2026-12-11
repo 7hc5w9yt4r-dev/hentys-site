@@ -48,7 +48,7 @@ export const work: Project[] = [
     label: 'Free software',
     description:
       'Software for small museums to catalogue their collections, built with Luke Grey. It runs on ordinary computers, even from a USB stick.',
-    link: { text: 'Have a look', href: 'https://github.com/7hc5w9yt4r-dev/smallcms' },
+    link: { text: 'Visit the SmallCMS site', href: 'https://smallcms.hentys.uk' },
   },
   {
     title: 'My Motorcycle Maintenance',
