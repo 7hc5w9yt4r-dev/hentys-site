@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, experience, work, cv } from '../data/site';
+import { site, experience, work, cv, news } from '../data/site';
 
 const year = new Date().getFullYear();
 const initials = site.name
@@ -16,6 +16,7 @@ const initials = site.name
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#work">Work</a></li>
+      <li><a href="#news">News</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
@@ -101,9 +102,30 @@ const initials = site.name
       </div>
     </section>
 
+    <section id="news" class="section wrap">
+      <p class="num">04</p>
+      <div>
+        <h2>In the news</h2>
+        <ol class="news">
+          {
+            news.map((n) => (
+              <li>
+                <span class="years">{n.date}</span>
+                <div>
+                  <h3>{n.title}</h3>
+                  <p>{n.text}</p>
+                  <a href={n.href} rel="noopener" target="_blank">Read on {n.source} →</a>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
     <section id="contact" class="contact">
       <div class="section wrap">
-        <p class="num">04</p>
+        <p class="num">05</p>
         <div>
           <h2>Contact</h2>
           <p class="body">

@@ -58,3 +58,36 @@ export const work: Project[] = [
     link: { text: 'Find out more', href: '/motorcycle-maintenance' },
   },
 ];
+
+// In the news — public coverage, newest first.
+export const news: { date: string; title: string; text: string; source: string; href: string }[] = [
+  {
+    date: 'Nov 2026',
+    title: 'On ITV with Alan Titchmarsh',
+    text: 'Took the collection’s 1935 Clements Talbot — London’s only known surviving Blitz ambulance — to Love Your Weekend for a Remembrance Sunday special.',
+    source: 'London Ambulance Service',
+    href: 'https://www.londonambulance.nhs.uk/2026/11/06/londons-only-known-surviving-wartime-ambulance-to-star-on-itv-this-remembrance-sunday/',
+  },
+  {
+    date: 'Jul 2025',
+    title: 'The Blitz ambulance runs again',
+    text: 'With the Talbot Owners Club and public donations, the 90-year-old Talbot was brought back to running order — and I got to drive it. It also appeared on TV with Rob Rinder and Ruth Goodman.',
+    source: 'London Ambulance Service',
+    href: 'https://www.londonambulance.nhs.uk/2025/07/31/wartime-ambulance-on-the-road-again-and-back-on-telly-again/',
+  },
+  {
+    date: 'May 2025',
+    title: 'VE Day appeal for the Talbot',
+    text: 'Launched an appeal to fund a new fuel system and electrical work so the wartime ambulance could be seen on the road again.',
+    source: 'ianVisits',
+    href: 'https://www.ianvisits.co.uk/articles/london-ambulance-that-survived-the-wwii-blitz-could-return-to-the-road-again-80828/',
+  },
+  {
+    date: 'May 2023',
+    title: 'A ride back to the sixties',
+    text: 'Drove a 1967 Morris Wadhams ambulance, in period uniform, to visit Albert, a 98-year-old former London ambulanceman — with letters and photos from his career found in the collection.',
+    source: 'London Ambulance Service',
+    href: 'https://www.londonambulance.nhs.uk/2023/05/31/great-grandad-recalls-ambulance-career-as-paramedics-transport-him-back-to-the-sixties/',
+  },
+];
+
