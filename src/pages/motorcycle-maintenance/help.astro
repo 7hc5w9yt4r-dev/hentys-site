@@ -1,0 +1,192 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+// The same help topics as the apps' own Help (generated from the app by tools/release.py --site).
+import app from '../../data/mmm-app.json';
+
+const slug = (t) => t.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Split a topic's text into blocks: paragraphs, and numbered steps ("1. …") as a list.
+const blocks = (text) =>
+  (text || '').trim().split(/\n\s*\n/).map((para) => {
+    const lines = para.split('\n').map((l) => l.trim()).filter(Boolean);
+    return lines.length > 1 && lines.every((l) => /^\d+\.\s/.test(l))
+      ? { list: lines.map((l) => l.replace(/^\d+\.\s/, '')) }
+      : { text: lines.join(' ') };
+  });
+const topics = (app.help ?? []).map((t) => ({
+  ...t,
+  id: slug(t.title),
+  body: blocks(t.text),
+  search: [t.title, t.keywords, t.text, t.desktop, t.iphone].join(' ').toLowerCase(),
+}));
+const mail = `mailto:${site.email}?subject=${encodeURIComponent('My Motorcycle Maintenance - Help')}`;
+const year = new Date().getFullYear();
+---
+
+<Base
+  title="Help & how-to — My Motorcycle Maintenance"
+  description="How to use My Motorcycle Maintenance on Mac, Windows and iPhone: adding bikes, manufacturer schedules, logging services, reminders, sync and backups."
+>
+  <div class="mm">
+    <header class="mm-top">
+      <div class="mm-wrap mm-topbar">
+        <a class="mm-brand" href="/motorcycle-maintenance">
+          <img src="/motorcycle-maintenance/icon.png" alt="" width="40" height="40" />
+          <b>My Motorcycle Maintenance</b>
+        </a>
+        <nav>
+          <a href="/motorcycle-maintenance">The app</a>
+          <a href="/motorcycle-maintenance#get">Get it</a>
+          <a href="/">Craig Henty</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="mm-head">
+      <div class="mm-wrap">
+        <p class="mm-kicker">Help &amp; how-to</p>
+        <h1>How to use My Motorcycle Maintenance</h1>
+        <p class="mm-lead">The same guide that’s built into the apps — click <b>Help</b> at the bottom of the sidebar (or press <kbd>F1</kbd>) on Mac or Windows, or go to <b>Settings › Help &amp; how-to</b> on iPhone.</p>
+        <label class="mm-search">
+          <span class="sr">Search help</span>
+          <input id="q" type="search" placeholder="Search help — try “MOT”, “sync” or “backup”" autocomplete="off" />
+        </label>
+      </div>
+    </section>
+
+    <main class="mm-wrap mm-help">
+      <nav class="mm-toc" aria-label="Help topics">
+        <p class="mm-toc-h">Topics</p>
+        <ul>
+          {topics.map((t) => <li data-for={t.id}><a href={`#${t.id}`}>{t.title}</a></li>)}
+        </ul>
+      </nav>
+      <div class="mm-topics">
+        <p id="none" class="mm-none" hidden>No topics match. Try another word, or <a href={mail}>email me</a>.</p>
+        {topics.map((t) => (
+          <article id={t.id} data-search={t.search}>
+            <h2>{t.title}</h2>
+            {t.body.map((b) => (b.list ? <ol>{b.list.map((l) => <li>{l}</li>)}</ol> : <p>{b.text}</p>))}
+            {(t.desktop || t.iphone) && (
+              <div class="mm-where">
+                {t.desktop && (
+                  <div>
+                    <p class="mm-where-h">On Mac and Windows</p>
+                    <p>{t.desktop}</p>
+                  </div>
+                )}
+                {t.iphone && (
+                  <div>
+                    <p class="mm-where-h">On iPhone</p>
+                    <p>{t.iphone}</p>
+                  </div>
+                )}
+              </div>
+            )}
+          </article>
+        ))}
+        <p class="mm-more">Still stuck, or found a mistake in this guide? <a href={mail}>Email {site.email}</a>.</p>
+      </div>
+    </main>
+
+    <footer class="mm-foot">
+      <div class="mm-wrap">
+        <span>© {year} {site.name}</span>
+        <span><a href="/motorcycle-maintenance">The app</a> · <a href="/motorcycle-maintenance/privacy">Privacy policy</a> · <a href="/">craig.hentys.uk</a></span>
+      </div>
+    </footer>
+  </div>
+</Base>
+
+<script is:inline>
+  (function () {
+    var q = document.getElementById('q');
+    var arts = document.querySelectorAll('.mm-topics article');
+    var none = document.getElementById('none');
+    function filter() {
+      var words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var shown = 0;
+      arts.forEach(function (a) {
+        var hay = a.getAttribute('data-search');
+        var ok = words.every(function (w) { return hay.indexOf(w) !== -1; });
+        a.hidden = !ok;
+        var li = document.querySelector('.mm-toc li[data-for="' + a.id + '"]');
+        if (li) li.hidden = !ok;
+        if (ok) shown++;
+      });
+      none.hidden = shown !== 0;
+    }
+    q.addEventListener('input', filter);
+  })();
+</script>
+
+<style>
+  .mm {
+    --navy: #0d1626;
+    --blue: #1c69d4;
+    --blue-hi: #4d8ef0;
+    --page: #f4f5f7;
+    --card: #fff;
+    --ink: #111827;
+    --muted: #6b7280;
+    --line: #e3e6eb;
+    background: var(--page);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  .mm h1, .mm h2 { font-family: inherit; font-weight: 700; color: inherit; }
+  .mm a { color: var(--blue); }
+  .mm-wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  .mm-top { background: var(--navy); }
+  .mm-topbar { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
+  .mm-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .mm-brand img { width: 40px; height: 40px; border-radius: 9px; }
+  .mm-brand b { color: #fff; font-size: 18px; }
+  .mm-topbar nav { display: flex; gap: 22px; font-size: 15px; }
+  .mm-topbar nav a { color: #c9d2e0; text-decoration: none; }
+  .mm-topbar nav a:hover { color: #fff; }
+
+  .mm-head { background: radial-gradient(1000px 400px at 85% 10%, #1b2b4a 0%, var(--navy) 60%); color: #fff; padding: 48px 0 40px; }
+  .mm-kicker { color: var(--blue-hi); font-weight: 700; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 10px; }
+  .mm-head h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 12px; }
+  .mm-lead { color: #c9d2e0; font-size: 18px; margin: 0 0 24px; max-width: 720px; }
+  .mm-lead b { color: #fff; }
+  kbd { font-family: inherit; font-size: 15px; background: #22304d; border: 1px solid #3a4b6b; border-radius: 6px; padding: 1px 7px; color: #fff; }
+  .mm-search input { width: 100%; max-width: 560px; box-sizing: border-box; font: inherit; font-size: 17px; padding: 13px 16px; border-radius: 10px; border: 2px solid #3a4b6b; background: #fff; color: var(--ink); }
+  .mm-search input:focus { outline: none; border-color: var(--blue-hi); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  .mm-help { display: grid; grid-template-columns: 250px 1fr; gap: 36px; padding-top: 36px; padding-bottom: 56px; align-items: start; }
+  .mm-toc { position: sticky; top: 20px; }
+  .mm-toc-h { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .mm-toc ul { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .mm-toc li { margin: 0 0 6px; }
+  .mm-toc a { text-decoration: none; color: #374151; }
+  .mm-toc a:hover { color: var(--blue); }
+
+  .mm-topics article { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px 28px; margin: 0 0 16px; scroll-margin-top: 16px; }
+  .mm-topics h2 { font-size: 24px; margin: 0 0 10px; }
+  .mm-topics p { margin: 0 0 12px; }
+  .mm-topics ol { margin: 0 0 12px; padding-left: 22px; }
+  .mm-topics li { margin-bottom: 4px; }
+  .mm-where { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 6px; }
+  .mm-where > div { background: var(--page); border-radius: 10px; padding: 12px 16px; font-size: 16px; }
+  .mm-where p { margin: 0; }
+  .mm-where-h { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--blue); margin-bottom: 4px !important; }
+  .mm-none, .mm-more { color: var(--muted); }
+
+  .mm-foot { padding: 28px 0 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+  .mm-foot .mm-wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .mm-help { grid-template-columns: 1fr; }
+    .mm-toc { position: static; }
+    .mm-head h1 { font-size: 32px; }
+    .mm-topbar nav { display: none; }
+    .mm-topics article { padding: 20px; }
+  }
+</style>

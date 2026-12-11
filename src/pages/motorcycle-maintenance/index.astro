@@ -2,6 +2,8 @@
 import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
+// Schedules, help and version history come from the app itself (tools/release.py --site writes this file).
+import app from '../../data/mmm-app.json';
 
 // Version, file names and sizes come from the same update.json the apps check, so this page is right after
 // every release without editing it.
@@ -15,11 +17,26 @@ const kb = (n) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${
 const released = desktop.released
   ? new Date(desktop.released + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
   : '';
+// Only list versions that are actually downloadable here (update.json), even if the app data is newer.
+const vnum = (v) => (v || '0').split('.').map((x) => parseInt(x, 10) || 0);
+const atMost = (a, b) => {
+  const x = vnum(a), y = vnum(b);
+  for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) < (y[i] ?? 0);
+  return true;
+};
+const history = (app.history ?? []).filter((h) => atMost(h.version, desktop.version));
+const recent = history.slice(0, 3);
+const older = history.slice(3);
+// Group the built-in schedules by make for the "Which bikes?" list.
+const makes = {};
+for (const name of app.schedules ?? []) (makes[name.split(' ')[0]] ??= []).push(name.slice(name.indexOf(' ') + 1));
+const makeNames = Object.keys(makes).sort();
+const schedCount = (app.schedules ?? []).length;
 const testMail = (what) => `mailto:${site.email}?subject=${encodeURIComponent('My Motorcycle Maintenance - ' + what)}`;
 
 const features = [
   { icon: '◎', title: 'Every bike in one garage', text: 'Keep several motorcycles side by side, each with its own schedule, service log, paperwork and mileage history.' },
-  { icon: '⚙', title: 'Manufacturer schedules', text: 'Built-in intervals for the BMW R 1250 GS / GS Adventure, Honda CB500X, Honda ST1300 Pan European and Yamaha TDM900, plus chain and shaft-drive schedules for anything else.' },
+  { icon: '⚙', title: 'Manufacturer schedules', text: `Built-in service intervals for ${schedCount} popular bikes from ${makeNames.slice(0, -1).join(', ')} and ${makeNames.at(-1)}, plus chain and shaft-drive schedules for anything else.` },
   { icon: '!', title: 'Reminders that nag', text: 'Overdue, due soon or on track — by date and mileage. MOT, tax and insurance dates too, with a daily notification.' },
   { icon: '▤', title: 'Dealer paperwork', text: 'Keep scanned invoices, MOT certificates and receipts with each bike, linked to the service they belong to.' },
   { icon: '↗', title: 'Mileage history', text: 'Log the odometer and see your average annual mileage, so mileage-based services land at the right time.' },
@@ -44,6 +61,7 @@ const year = new Date().getFullYear();
           <a href="#features">Features</a>
           <a href="#iphone">iPhone</a>
           <a href="#get">Get it</a>
+          <a href="/motorcycle-maintenance/help">Help</a>
           <a href="/">Craig Henty</a>
         </nav>
       </div>
@@ -80,6 +98,18 @@ const year = new Date().getFullYear();
             </div>
           ))}
         </div>
+        <details class="mm-bikes" id="bikes">
+          <summary>Which bikes have a built-in schedule?</summary>
+          <div class="mm-bikes-grid">
+            {makeNames.map((make) => (
+              <div>
+                <h3>{make}</h3>
+                <ul>{makes[make].map((m) => <li>{m}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+          <p>Not listed? Start from a generic chain-drive or shaft/belt-drive schedule and set the intervals from your owner’s manual. Every schedule can be edited, and the built-in intervals should always be checked against your own manual, as they vary by model year and country. Want your bike added? <a href={testMail('Schedule request')}>Let me know</a>.</p>
+        </details>
       </div>
     </section>
 
@@ -123,8 +153,8 @@ const year = new Date().getFullYear();
       <div class="mm-wrap">
         <h2>Up and running in minutes</h2>
         <div class="mm-steps">
-          <div><h3>Add your bike</h3><p>Enter the model, registration and mileage, and pick miles or km.</p></div>
-          <div><h3>Load a schedule</h3><p>Choose a built-in manufacturer schedule, or adjust the intervals to match your owner’s manual.</p></div>
+          <div><h3>Add your bike</h3><p>Give it a name, enter the model, registration and mileage, and choose its manufacturer schedule.</p></div>
+          <div><h3>Check the schedule</h3><p>Compare the intervals with your owner’s manual and adjust anything that differs. Pick miles or km in Settings.</p></div>
           <div><h3>Log and relax</h3><p>Record work as you do it and update the odometer. The app tells you what’s coming up.</p></div>
         </div>
         <p class="mm-note">Want a look first? The app includes a demo BMW R 1250 GS Adventure with four years of history, which you can remove at any time.</p>
@@ -203,10 +233,33 @@ const year = new Date().getFullYear();
           </div>
         )}
 
-        <p class="mm-get-foot">Found a problem or have an idea? Email <a href={testMail('Feedback')}>{site.email}</a>. Your bikes and records stay on your own devices — the apps only check this website for new versions.</p>
+        <p class="mm-get-foot">Not sure how something works? See <a href="/motorcycle-maintenance/help">Help &amp; how-to</a>, or press F1 in the app. Found a problem or have an idea? Email <a href={testMail('Feedback')}>{site.email}</a>. Your bikes and records stay on your own devices — the apps only check this website for new versions.</p>
       </div>
     </section>
 
+    {recent.length > 0 && (
+      <section id="whats-new" class="mm-section mm-new">
+        <div class="mm-wrap">
+          <h2>What’s new</h2>
+          <p class="mm-sub">The apps check for updates themselves, so you’ll be offered each new version.</p>
+          <ol class="mm-new-list">
+            {recent.map((h) => (
+              <li><span class="mm-ver">{h.version}</span><p>{h.notes}</p></li>
+            ))}
+          </ol>
+          {older.length > 0 && (
+            <details class="mm-older">
+              <summary>Earlier versions</summary>
+              <ol class="mm-new-list">
+                {older.map((h) => (
+                  <li><span class="mm-ver">{h.version}</span><p>{h.notes}</p></li>
+                ))}
+              </ol>
+            </details>
+          )}
+        </div>
+      </section>
+    )}
     <script is:inline>
       (function () {
         var ua = navigator.userAgent || '';
@@ -221,7 +274,7 @@ const year = new Date().getFullYear();
     <footer class="mm-foot">
       <div class="mm-wrap">
         <span>© {year} {site.name}</span>
-        <span><a href="/motorcycle-maintenance/privacy">Privacy policy</a> · <a href="/">craig.hentys.uk</a></span>
+        <span><a href="/motorcycle-maintenance/help">Help</a> · <a href="/motorcycle-maintenance/privacy">Privacy policy</a> · <a href="/">craig.hentys.uk</a></span>
       </div>
     </footer>
   </div>
@@ -334,6 +387,21 @@ const year = new Date().getFullYear();
   .mm .mm-support-btn:hover { background: #fef3f2; }
   .mm-get-foot { max-width: 680px; margin: 30px auto 0; font-size: 15px; }
   .mm-get-foot a { color: #fff; }
+
+  .mm-bikes { margin-top: 22px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 24px; }
+  .mm-bikes summary { cursor: pointer; color: var(--blue); font-weight: 650; }
+  .mm-bikes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 24px; margin-top: 16px; }
+  .mm-bikes h3 { font-size: 16px; margin: 0 0 4px; }
+  .mm-bikes ul { list-style: none; padding: 0; margin: 0 0 10px; color: #374151; font-size: 15px; }
+  .mm-bikes p { color: var(--muted); font-size: 15px; margin: 8px 0 0; }
+
+  .mm-new { background: #fff; border-bottom: 1px solid var(--line); }
+  .mm-new-list { list-style: none; padding: 0; margin: 0; max-width: 820px; }
+  .mm-new-list li { display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .mm-new-list p { margin: 0; color: #374151; font-size: 16px; }
+  .mm-ver { font-weight: 800; color: var(--blue); font-variant-numeric: tabular-nums; }
+  .mm-older { margin-top: 12px; max-width: 820px; }
+  .mm-older summary { cursor: pointer; color: var(--blue); font-weight: 650; padding: 8px 0; }
 
   .mm-foot { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
   .mm-foot .mm-wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
