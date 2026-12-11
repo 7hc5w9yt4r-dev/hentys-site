@@ -8,24 +8,24 @@
     "label": "Support the app"
   },
   "desktop": {
-    "version": "2.4.1",
+    "version": "2.5.0",
     "released": "2026-12-11",
-    "notes": "A Support the app link (Settings › About & updates and the About window) for anyone who'd like to make a donation. The app stays free.",
+    "notes": "Help & how-to: a searchable guide (F1, the sidebar, or Settings › About & updates › Help). 14 more manufacturer schedules - BMW R 1250 RT and R 1300 GS, Yamaha MT-07, MT-09, MT-125 and NMAX 125, Honda CB125F, PCX125, GB350, NC750X and CB750 Hornet, Triumph Speed 400 and Trident 660, and Kawasaki Z900. Settings › This bike buttons no longer get squeezed.",
     "mac": {
-      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.4.1-Mac.dmg",
-      "name": "MyMotorcycleMaintenance-2.4.1-Mac.dmg",
-      "sha256": "3d41cbc695752cd14797eaf7b0fb302dd1fce76905acd0f1d300617ea8438c3c",
-      "size": 477594
+      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.5.0-Mac.dmg",
+      "name": "MyMotorcycleMaintenance-2.5.0-Mac.dmg",
+      "sha256": "f3dffd44d495743b45ea39c072e010b28b0ae7e2897b14cd77e3303f4096c78e",
+      "size": 485594
     },
     "windows": {
-      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.4.1-Windows.zip",
-      "name": "MyMotorcycleMaintenance-2.4.1-Windows.zip",
-      "sha256": "c0ccca5cd67cca13a7b8d911e1f4599d75e0b24821c37664b84645dede759887",
-      "size": 221293
+      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.5.0-Windows.zip",
+      "name": "MyMotorcycleMaintenance-2.5.0-Windows.zip",
+      "sha256": "b357cae51f7893ae1c492a9f9fcc07c13c61dc431a20e084d38e797e4f086100",
+      "size": 229447
     }
   },
   "iphone": {
-    "version": "2.4.0",
+    "version": "2.5.0",
     "note": "Updates come from the App Store (or TestFlight)."
   }
 }
