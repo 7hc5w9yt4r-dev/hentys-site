@@ -1,0 +1,21 @@
+{
+  "format": "my-motorcycle-maintenance/update",
+  "format_version": 1,
+  "sync_format": 1,
+  "page": "https://craig.hentys.uk/motorcycle-maintenance",
+  "desktop": {
+    "version": "2.4.0",
+    "released": "2026-12-11",
+    "notes": "Checks online for new versions (once a day, or Settings › About & updates › Check for updates), with one click to download and install. Mac, Windows and iPhone now share version numbers: anything on 2.4 works with anything else on 2.4. About shows the sync format.",
+    "windows": {
+      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.4.0-Windows.zip",
+      "name": "MyMotorcycleMaintenance-2.4.0-Windows.zip",
+      "sha256": "e36ae4b84757fed0e60f0884824aad9fbbbd902928f6c6df7dc439d720d777fb",
+      "size": 220595
+    }
+  },
+  "iphone": {
+    "version": "2.4.0",
+    "note": "Updates come from the App Store (or TestFlight)."
+  }
+}
