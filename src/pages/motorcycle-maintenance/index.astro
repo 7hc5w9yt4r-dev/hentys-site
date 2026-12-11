@@ -1,6 +1,20 @@
 ---
+import fs from 'node:fs';
 import Base from '../../layouts/Base.astro';
 import { site } from '../../data/site';
+
+// Version, file names and sizes come from the same update.json the apps check, so this page is right after
+// every release without editing it.
+const update = JSON.parse(fs.readFileSync('public/motorcycle-maintenance/update.json', 'utf8'));
+const desktop = update.desktop ?? {};
+const mac = desktop.mac;
+const win = desktop.windows;
+const iphone = update.iphone ?? {};
+const kb = (n) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.round(n / 1024)} KB`);
+const released = desktop.released
+  ? new Date(desktop.released + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+  : '';
+const testMail = (what) => `mailto:${site.email}?subject=${encodeURIComponent('My Motorcycle Maintenance - ' + what)}`;
 
 const features = [
   { icon: '◎', title: 'Every bike in one garage', text: 'Keep several motorcycles side by side, each with its own schedule, service log, paperwork and mileage history.' },
@@ -118,11 +132,83 @@ const year = new Date().getFullYear();
 
     <section id="get" class="mm-get">
       <div class="mm-wrap">
+        <p class="mm-badge">Now testing · version {desktop.version}{released && ` · ${released}`}</p>
         <h2>Get the app</h2>
-        <p>The Mac, Windows and iPhone versions are coming soon. To hear when they’re available, or to ask a question, email me.</p>
-        <a class="mm-btn mm-btn-blue" href={`mailto:${site.email}?subject=My%20Motorcycle%20Maintenance`}>{site.email}</a>
+        <p class="mm-get-lead">Choose your device. It’s free while it’s being tested, and once it’s installed the Mac and Windows apps keep themselves up to date.</p>
+
+        <div class="mm-plat">
+          <article class="mm-pc" data-os="mac">
+            <span class="mm-rec">For this computer</span>
+            <h3>Mac</h3>
+            <p class="mm-req">macOS 10.13 or later · Apple silicon &amp; Intel</p>
+            {mac ? (
+              <a class="mm-dl" href={mac.url} download>Download for Mac</a>
+            ) : (
+              <a class="mm-dl mm-dl-ghost" href={testMail('Mac testing')}>Ask for the Mac version</a>
+            )}
+            <p class="mm-meta">{mac ? `Version ${desktop.version} · disk image · ${kb(mac.size)}` : 'Being prepared'}</p>
+            <details>
+              <summary>How to install</summary>
+              <ol>
+                <li>Open the downloaded disk image and drag <b>My Motorcycle Maintenance</b> onto <b>Applications</b>.</li>
+                <li>Open it. If macOS says it can’t check the app, go to <b>System Settings › Privacy &amp; Security</b> and click <b>Open Anyway</b>. You only do this once.</li>
+                <li>If Python isn’t installed, the app offers to install it for you.</li>
+                <li>Setup asks whether to sync with your other Macs and iPhone through iCloud Drive, or keep everything on this Mac.</li>
+              </ol>
+            </details>
+          </article>
+
+          <article class="mm-pc" data-os="windows">
+            <span class="mm-rec">For this computer</span>
+            <h3>Windows</h3>
+            <p class="mm-req">Windows 10 or 11 · desktop app</p>
+            {win ? (
+              <a class="mm-dl" href={win.url} download>Download for Windows</a>
+            ) : (
+              <a class="mm-dl mm-dl-ghost" href={testMail('Windows testing')}>Ask for the Windows version</a>
+            )}
+            <p class="mm-meta">{win ? `Version ${desktop.version} · zip file · ${kb(win.size)}` : 'Being prepared'}</p>
+            <details>
+              <summary>How to install</summary>
+              <ol>
+                <li>Right-click the downloaded zip file and choose <b>Extract All…</b>.</li>
+                <li>Open the extracted folder and double-click <b>Install.bat</b>. If Windows says it protected your PC, click <b>More info › Run anyway</b>.</li>
+                <li>The installer sets up Python if needed and adds the app to the Start menu. No administrator password is needed.</li>
+              </ol>
+            </details>
+          </article>
+
+          <article class="mm-pc" data-os="iphone">
+            <span class="mm-rec">For this device</span>
+            <h3>iPhone</h3>
+            <p class="mm-req">iOS 17 or later · works with the Mac app</p>
+            <a class="mm-dl mm-dl-ghost" href={testMail('iPhone testing')}>Ask to test on iPhone</a>
+            <p class="mm-meta">Version {iphone.version} · through Apple’s TestFlight</p>
+            <details>
+              <summary>How it works</summary>
+              <ol>
+                <li>Email me and I’ll send you an invitation when iPhone testing opens.</li>
+                <li>Install Apple’s free <b>TestFlight</b> app, then accept the invitation to install My Motorcycle Maintenance.</li>
+                <li>It shares your garage with the Mac app through your own iCloud Drive. There’s no iPhone pairing for Windows.</li>
+              </ol>
+            </details>
+          </article>
+        </div>
+
+        <p class="mm-get-foot">Found a problem or have an idea? Email <a href={testMail('Feedback')}>{site.email}</a>. Your bikes and records stay on your own devices — the apps only check this website for new versions.</p>
       </div>
     </section>
+
+    <script is:inline>
+      (function () {
+        var ua = navigator.userAgent || '';
+        var os = /iPhone|iPod/.test(ua) ? 'iphone'
+          : /Windows/.test(ua) ? 'windows'
+          : (/Macintosh/.test(ua) && !('ontouchend' in document)) ? 'mac' : '';
+        var card = os && document.querySelector('.mm-pc[data-os="' + os + '"]');
+        if (card) card.classList.add('mm-pc-rec');
+      })();
+    </script>
 
     <footer class="mm-foot">
       <div class="mm-wrap">
@@ -216,15 +302,34 @@ const year = new Date().getFullYear();
 
   .mm-get { background: linear-gradient(135deg, var(--blue) 0%, #134a97 100%); color: #eaf1fc; padding: 72px 0; text-align: center; }
   .mm-get h2 { color: #fff; }
-  .mm-get p { max-width: 560px; margin: 0 auto 26px; }
-  .mm-get .mm-btn-blue { background: #fff; color: var(--blue); }
-  .mm-get .mm-btn-blue:hover { background: #eaf1fc; }
+  .mm-badge { display: inline-block; margin: 0 0 14px; padding: 5px 14px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: 14px; font-weight: 650; }
+  .mm-get-lead { max-width: 600px; margin: 0 auto 36px; }
+  .mm-plat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; text-align: left; align-items: start; }
+  .mm-pc { position: relative; background: #fff; color: var(--ink); border-radius: 16px; padding: 26px 24px 20px; border: 2px solid transparent; box-shadow: 0 18px 40px rgba(6, 22, 52, 0.25); display: flex; flex-direction: column; }
+  .mm-pc h3 { font-size: 24px; margin: 0 0 4px; }
+  .mm-req { color: var(--muted); font-size: 15px; margin: 0 0 18px; }
+  .mm .mm-dl { display: block; text-align: center; padding: 13px 18px; border-radius: 10px; background: var(--blue); color: #fff; font-weight: 650; text-decoration: none; }
+  .mm .mm-dl:hover { background: #1759b5; }
+  .mm .mm-dl-ghost { background: #fff; color: var(--blue); border: 2px solid #c9dbf5; }
+  .mm .mm-dl-ghost:hover { background: #eaf1fc; }
+  .mm-meta { color: var(--muted); font-size: 14px; margin: 10px 0 14px; text-align: center; }
+  .mm-pc details { border-top: 1px solid var(--line); padding-top: 12px; font-size: 15px; }
+  .mm-pc summary { cursor: pointer; color: var(--blue); font-weight: 650; }
+  .mm-pc ol { margin: 10px 0 0; padding-left: 20px; color: #374151; }
+  .mm-pc li { margin-bottom: 6px; }
+  .mm-rec { display: none; position: absolute; top: -13px; left: 20px; background: var(--ok); color: #fff; font-size: 13px; font-weight: 700; padding: 3px 12px; border-radius: 999px; }
+  .mm-pc-rec { border-color: #47cd89; }
+  .mm-pc-rec .mm-rec { display: inline-block; }
+  .mm-get-foot { max-width: 680px; margin: 30px auto 0; font-size: 15px; }
+  .mm-get-foot a { color: #fff; }
 
   .mm-foot { padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
   .mm-foot .mm-wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
   @media (max-width: 900px) {
-    .mm-hero-grid, .mm-split, .mm-cards, .mm-steps { grid-template-columns: 1fr; }
+    .mm-hero-grid, .mm-split, .mm-cards, .mm-steps, .mm-plat { grid-template-columns: 1fr; }
+    .mm-plat { gap: 26px; }
+    .mm-pc-rec { order: -1; }
     .mm-hero h1 { font-size: 36px; }
     .mm-topbar nav { display: none; }
     .mm-split-rev > img { order: -1; }
