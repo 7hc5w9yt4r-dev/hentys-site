@@ -1,4 +1,4 @@
-# hentys.uk
+# craig.hentys.uk
 
 Personal website for Craig Henty, built with [Astro](https://astro.build) and hosted on Cloudflare Pages.
 
@@ -22,7 +22,7 @@ In Cloudflare: **Workers & Pages → Create → Pages → Connect to Git**, pick
 | Build command | `npm run build` |
 | Build output directory | `dist` |
 
-After the first deploy, go to **Custom domains** and add `hentys.uk` (and `www.hentys.uk`).
+After the first deploy, go to **Custom domains** and add `craig.hentys.uk`.
 
 ## Running it on a Mac (optional)
 

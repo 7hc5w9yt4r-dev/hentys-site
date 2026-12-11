@@ -2,5 +2,5 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://hentys.uk',
+  site: 'https://craig.hentys.uk',
 });
