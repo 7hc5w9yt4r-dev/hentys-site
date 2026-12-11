@@ -1,0 +1,87 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+
+const features = [
+  { title: 'Every bike in one garage', text: 'Keep several motorcycles side by side, each with its own service schedule and history.' },
+  { title: 'Manufacturer schedules built in', text: 'Ready-made service intervals for the BMW R 1250 GS Adventure, Honda CB500X, Yamaha TDM900 and Honda ST1300 Pan European. Add your own for any other bike.' },
+  { title: 'Reminders before it’s due', text: 'See what’s coming up by date or mileage, so services and checks don’t slip.' },
+  { title: 'Reports', text: 'A clear record of the work done on each bike — handy for your own records or when you sell.' },
+  { title: 'Mac, Windows and iPhone', text: 'Desktop apps for macOS and Windows 11, plus an iPhone app for use in the garage.' },
+  { title: 'Syncs through your iCloud', text: 'On Apple devices, your garage syncs between your Macs and iPhone using your own iCloud account.' },
+];
+
+const year = new Date().getFullYear();
+---
+
+<Base
+  title="My Motorcycle Maintenance — Craig Henty"
+  description="A maintenance tracker for motorcycles: service schedules, reminders and records for every bike you own. For Mac, Windows and iPhone."
+>
+  <nav class="nav wrap" aria-label="Main">
+    <a class="mark" href="/">{site.name}</a>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#get">Get it</a></li>
+      <li><a href="/motorcycle-maintenance/privacy">Privacy</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero hero-solo wrap">
+    <div class="hero-text">
+      <p class="kicker">Mac · Windows · iPhone</p>
+      <h1>My Motorcycle Maintenance</h1>
+      <p class="lede">Service schedules, reminders and a full history for every bike you own — built by a rider who does his own spannering.</p>
+      <a class="button" href="#get">Get the app</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="features" class="section wrap">
+      <p class="num">01</p>
+      <div>
+        <h2>What it does</h2>
+        <ul class="grid">
+          {features.map((f) => (
+            <li>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="iphone" class="section wrap">
+      <p class="num">02</p>
+      <div>
+        <h2>The iPhone app</h2>
+        <p class="body">Take your garage into the garage. The iPhone app shows what’s due on each bike and lets you log work as you do it. Everything syncs with the Mac app through your own iCloud, so your records are the same wherever you look.</p>
+      </div>
+    </section>
+
+    <section id="why" class="section wrap">
+      <p class="num">03</p>
+      <div>
+        <h2>Why I made it</h2>
+        <p class="body">I maintain my own BMW R 1250 GS Adventure and wanted one place to keep track of every service, check and part — without a spreadsheet. It grew to cover the other bikes in the garage, so I’ve made it available to other riders.</p>
+      </div>
+    </section>
+
+    <section id="get" class="contact">
+      <div class="section wrap">
+        <p class="num">04</p>
+        <div>
+          <h2>Get the app</h2>
+          <p class="body">The Mac, Windows and iPhone versions are coming soon. To hear when they’re available, or to ask a question, email me.</p>
+          <a class="email" href={`mailto:${site.email}?subject=My%20Motorcycle%20Maintenance`}>{site.email}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>© {year} {site.name}</p>
+    <p><a href="/motorcycle-maintenance/privacy">Privacy policy</a> · <a href="/">Home</a></p>
+  </footer>
+</Base>

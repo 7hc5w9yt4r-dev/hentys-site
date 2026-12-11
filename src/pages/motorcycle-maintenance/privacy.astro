@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+const year = new Date().getFullYear();
+---
+
+<Base
+  title="Privacy Policy — My Motorcycle Maintenance"
+  description="Privacy policy for the My Motorcycle Maintenance apps for Mac, Windows and iPhone."
+>
+  <nav class="nav wrap" aria-label="Main">
+    <a class="mark" href="/">{site.name}</a>
+    <ul>
+      <li><a href="/motorcycle-maintenance">The app</a></li>
+    </ul>
+  </nav>
+
+  <main class="wrap legal">
+    <h1>Privacy Policy</h1>
+    <p class="kicker">My Motorcycle Maintenance · Mac, Windows and iPhone · Last updated 11 December 2026</p>
+
+    <p class="summary"><strong>In short:</strong> the apps don’t collect personal information, don’t track you and send nothing to me. Your garage stays on your own devices and, if you choose, in your own iCloud account.</p>
+
+    <h2>Who I am</h2>
+    <p>My Motorcycle Maintenance is made by Craig Henty. Questions about this policy: <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+
+    <h2>What the apps store</h2>
+    <p>The apps store the details you enter: your motorcycles, their mileage, service schedules, work carried out and any notes. This is kept on your device.</p>
+
+    <h2>iCloud sync</h2>
+    <p>On Mac and iPhone you can choose to sync your garage using your own iCloud account. That data is held by Apple under your Apple Account and Apple’s privacy policy. I can’t see it. The Windows version keeps everything on your computer.</p>
+
+    <h2>What I collect</h2>
+    <p>Nothing. There are no user accounts, no advertising, no analytics and no tracking. The apps don’t send any information to me or anyone else.</p>
+
+    <h2>Children</h2>
+    <p>The apps are intended for motorcycle owners and are not aimed at children.</p>
+
+    <h2>Your rights</h2>
+    <p>As I don’t collect or hold your personal information, there is nothing for me to access, correct or delete. You can delete your data at any time by deleting it in the app, removing the app, or managing your iCloud storage. If you are in the UK and have a data protection concern, you can contact the Information Commissioner’s Office at <a href="https://ico.org.uk">ico.org.uk</a>.</p>
+
+    <h2>Changes</h2>
+    <p>If the apps change in a way that affects your privacy, I’ll update this page and the date above.</p>
+  </main>
+
+  <footer class="footer wrap">
+    <p>© {year} {site.name}</p>
+    <p><a href="/motorcycle-maintenance">My Motorcycle Maintenance</a> · <a href="/">Home</a></p>
+  </footer>
+</Base>

@@ -225,3 +225,12 @@ a { color: var(--black); }
 @media (min-width: 761px) and (max-width: 1000px) {
   .grid { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* App pages */
+.hero-solo { grid-template-columns: 1fr; }
+.hero-solo .lede { max-width: 38rem; }
+.legal { max-width: 44rem; padding-top: 3rem; padding-bottom: 3rem; }
+.legal h1 { font-size: clamp(2.4rem, 7vw, 3.4rem); margin: 0 0 0.75rem; }
+.legal h2 { font-size: 1.5rem; margin: 2.25rem 0 0.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.legal .summary { background: var(--soft); border-left: 3px solid var(--black); padding: 1rem 1.25rem; margin: 2rem 0; }
+.legal a { color: var(--black); }

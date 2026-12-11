@@ -50,4 +50,11 @@ export const work: Project[] = [
       'Software for small museums to catalogue their collections, built with Luke Grey. It runs on ordinary computers, even from a USB stick.',
     link: { text: 'Have a look', href: 'https://github.com/7hc5w9yt4r-dev/smallcms' },
   },
+  {
+    title: 'My Motorcycle Maintenance',
+    label: 'Mac, Windows and iPhone',
+    description:
+      'Service schedules, reminders and records for every bike in the garage, with an iPhone app that syncs through iCloud.',
+    link: { text: 'Find out more', href: '/motorcycle-maintenance' },
+  },
 ];
