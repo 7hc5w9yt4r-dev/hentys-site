@@ -23,7 +23,7 @@ const initials = site.name
 
   <header class="hero wrap">
     <div class="hero-text">
-      <p class="kicker">{site.role} · {site.organisation}</p>
+      <p class="kicker">{site.role}<span class="sep"> · </span><span class="org">{site.organisation}</span></p>
       <h1>{site.name}</h1>
       <p class="lede">{site.tagline}</p>
       <a class="button" href={`mailto:${site.email}`}>Get in touch</a>
