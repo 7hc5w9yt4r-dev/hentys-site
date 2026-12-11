@@ -54,7 +54,7 @@ export const work: Project[] = [
     title: 'My Motorcycle Maintenance',
     label: 'Mac, Windows and iPhone',
     description:
-      'Service schedules, reminders and records for every bike in the garage, with an iPhone app that syncs through iCloud.',
+      'Service schedules, reminders and records for every bike in the garage. On the Mac it pairs with an iPhone app through iCloud; on Windows it’s a desktop app.',
     link: { text: 'Find out more', href: '/motorcycle-maintenance' },
   },
 ];
