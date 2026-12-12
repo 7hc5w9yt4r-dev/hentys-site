@@ -12,6 +12,8 @@ const desktop = update.desktop ?? {};
 const mac = desktop.mac;
 const win = desktop.windows;
 const iphone = update.iphone ?? {};
+const android = update.android ?? {};
+const apk = android.apk;
 const donate = update.donate?.url?.startsWith('https://') ? update.donate.url : '';
 const kb = (n) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.round(n / 1024)} KB`);
 const released = desktop.released
@@ -47,8 +49,8 @@ const year = new Date().getFullYear();
 ---
 
 <Base
-  title="My Motorcycle Maintenance — for Mac, Windows and iPhone"
-  description="A maintenance tracker for motorcycles: schedules, reminders, paperwork and a full service history for every bike you own. For Mac, Windows and iPhone."
+  title="My Motorcycle Maintenance — for Mac, Windows, iPhone and Android"
+  description="A maintenance tracker for motorcycles: schedules, reminders, paperwork and a full service history for every bike you own. For Mac, Windows, iPhone and Android."
 >
   <div class="mm">
     <header class="mm-top">
@@ -59,7 +61,7 @@ const year = new Date().getFullYear();
         </a>
         <nav>
           <a href="#features">Features</a>
-          <a href="#iphone">iPhone</a>
+          <a href="#iphone">Phone apps</a>
           <a href="#get">Get it</a>
           <a href="/motorcycle-maintenance/help">Help</a>
           <a href="/">Craig Henty</a>
@@ -70,7 +72,7 @@ const year = new Date().getFullYear();
     <section class="mm-hero">
       <div class="mm-wrap mm-hero-grid">
         <div>
-          <p class="mm-kicker">Mac + iPhone · Windows desktop</p>
+          <p class="mm-kicker">Mac · Windows · iPhone · Android</p>
           <h1>Know exactly what your bike needs, and when.</h1>
           <p class="mm-lead">Service schedules, reminders, dealer paperwork and a full history for every bike in your garage — built by a rider who does his own spannering.</p>
           <a class="mm-btn mm-btn-blue" href="#get">Get the app</a>
@@ -120,7 +122,7 @@ const year = new Date().getFullYear();
           <img src="/motorcycle-maintenance/iphone-status-dark.jpg" alt="The same iPhone view in dark mode" width="390" height="844" loading="lazy" />
         </div>
         <div>
-          <p class="mm-kicker">The iPhone app</p>
+          <p class="mm-kicker">iPhone and Android</p>
           <h2>Your garage, in the garage</h2>
           <p>See what’s due on each bike at a glance, log work as you do it, scan dealer paperwork with the camera and get reminder notifications.</p>
           <ul class="mm-ticks">
@@ -128,6 +130,7 @@ const year = new Date().getFullYear();
             <li>Light and dark appearance</li>
             <li>Reminders scheduled on the phone — nothing sent to a server</li>
             <li>The Windows version is a desktop app and doesn’t pair with the iPhone</li>
+            <li>On Android, move a bike between phone and computer by exporting and importing its bike file</li>
           </ul>
         </div>
       </div>
@@ -226,6 +229,40 @@ const year = new Date().getFullYear();
           </article>
         </div>
 
+        <div class="mm-plat mm-plat-2">
+          <article class="mm-pc" data-os="android">
+            <span class="mm-rec">For this device</span>
+            <h3>Android</h3>
+            <p class="mm-req">Android 8.0 or later · phone app</p>
+            {apk ? (
+              <a class="mm-dl" href={apk.url} download type="application/vnd.android.package-archive">Download for Android</a>
+            ) : (
+              <a class="mm-dl mm-dl-ghost" href={testMail('Android testing')}>Ask for the Android version</a>
+            )}
+            <p class="mm-meta">{apk ? `Version ${android.version} · APK file · ${kb(apk.size)} · not on Google Play` : 'Being prepared'}</p>
+            <details>
+              <summary>How to install</summary>
+              <p class="mm-howto-note">The Android app isn’t on Google Play. You install it straight from this page, as an APK file. Android asks you to confirm this the first time.</p>
+              <ol>
+                <li>On your Android phone, open this page and tap <b>Download for Android</b>. If Chrome warns that the file might be harmful, tap <b>Download anyway</b>.</li>
+                <li>When it’s finished, tap <b>Open</b> in the download message, or find <b>{apk ? apk.name : 'the APK file'}</b> in the <b>Files</b> app under <b>Downloads</b>.</li>
+                <li>If Android says your phone isn’t allowed to install unknown apps from this source, tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.</li>
+                <li>Tap <b>Install</b>. If Google Play Protect says it doesn’t recognise the app, tap <b>More details › Install anyway</b>. That happens because the app isn’t from Google Play.</li>
+                <li>Open <b>My Motorcycle Maintenance</b> and allow notifications when asked, so you get reminders.</li>
+                <li>Got bikes on a computer already? There, use <b>Settings › This bike › Export this bike…</b>, send the file to your phone, and open it with <b>Settings › Import a bike file</b> in the app.</li>
+              </ol>
+            </details>
+            <details>
+              <summary>Updating to a new version</summary>
+              <ol>
+                <li>The Android app doesn’t update itself. When a new version is listed here, download it and install it the same way, over the top of the old one.</li>
+                <li>Your bikes and records are kept. Don’t uninstall the app first, because that deletes its data. If you ever need to, export each bike first.</li>
+              </ol>
+              {apk?.sha256 && <p class="mm-hash">Check the file (SHA-256): <code>{apk.sha256}</code></p>}
+            </details>
+          </article>
+        </div>
+
         {donate && (
           <div class="mm-support">
             <p><b>Free to use.</b> If it’s useful to you and you’d like to say thanks, you can make a donation — it’s never expected.</p>
@@ -263,7 +300,8 @@ const year = new Date().getFullYear();
     <script is:inline>
       (function () {
         var ua = navigator.userAgent || '';
-        var os = /iPhone|iPod/.test(ua) ? 'iphone'
+        var os = /Android/.test(ua) ? 'android'
+          : /iPhone|iPod/.test(ua) ? 'iphone'
           : /Windows/.test(ua) ? 'windows'
           : (/Macintosh/.test(ua) && !('ontouchend' in document)) ? 'mac' : '';
         var card = os && document.querySelector('.mm-pc[data-os="' + os + '"]');
@@ -374,6 +412,11 @@ const year = new Date().getFullYear();
   .mm .mm-dl-ghost { background: #fff; color: var(--blue); border: 2px solid #c9dbf5; }
   .mm .mm-dl-ghost:hover { background: #eaf1fc; }
   .mm-meta { color: var(--muted); font-size: 14px; margin: 10px 0 14px; text-align: center; }
+  .mm-plat-2 { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin: 18px auto 0; }
+  .mm-pc details + details { margin-top: 10px; }
+  .mm-howto-note { margin: 10px 0 0; color: #374151; }
+  .mm-hash { margin: 10px 0 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+  .mm-hash code { font-size: 12px; }
   .mm-pc details { border-top: 1px solid var(--line); padding-top: 12px; font-size: 15px; }
   .mm-pc summary { cursor: pointer; color: var(--blue); font-weight: 650; }
   .mm-pc ol { margin: 10px 0 0; padding-left: 20px; color: #374151; }
