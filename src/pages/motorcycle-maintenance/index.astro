@@ -24,7 +24,7 @@ const atMost = (a, b) => {
   for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) < (y[i] ?? 0);
   return true;
 };
-const history = (app.history ?? []).filter((h) => atMost(h.version, desktop.version));
+const history = (app.whats_new ?? []).filter((h) => atMost(h.version, desktop.version));
 const recent = history.slice(0, 3);
 const older = history.slice(3);
 // Group the built-in schedules by make for the "Which bikes?" list.
@@ -244,7 +244,7 @@ const year = new Date().getFullYear();
           <p class="mm-sub">The apps check for updates themselves, so you’ll be offered each new version.</p>
           <ol class="mm-new-list">
             {recent.map((h) => (
-              <li><span class="mm-ver">{h.version}</span><p>{h.notes}</p></li>
+              <li><span class="mm-ver">{h.version}</span><ul>{h.items.map((i) => <li>{i}</li>)}</ul></li>
             ))}
           </ol>
           {older.length > 0 && (
@@ -252,7 +252,7 @@ const year = new Date().getFullYear();
               <summary>Earlier versions</summary>
               <ol class="mm-new-list">
                 {older.map((h) => (
-                  <li><span class="mm-ver">{h.version}</span><p>{h.notes}</p></li>
+                  <li><span class="mm-ver">{h.version}</span><ul>{h.items.map((i) => <li>{i}</li>)}</ul></li>
                 ))}
               </ol>
             </details>
@@ -397,8 +397,9 @@ const year = new Date().getFullYear();
 
   .mm-new { background: #fff; border-bottom: 1px solid var(--line); }
   .mm-new-list { list-style: none; padding: 0; margin: 0; max-width: 820px; }
-  .mm-new-list li { display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
-  .mm-new-list p { margin: 0; color: #374151; font-size: 16px; }
+  .mm-new-list > li { display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .mm-new-list ul { margin: 0; padding-left: 18px; color: #374151; font-size: 16px; }
+  .mm-new-list ul li { margin-bottom: 3px; }
   .mm-ver { font-weight: 800; color: var(--blue); font-variant-numeric: tabular-nums; }
   .mm-older { margin-top: 12px; max-width: 820px; }
   .mm-older summary { cursor: pointer; color: var(--blue); font-weight: 650; padding: 8px 0; }
