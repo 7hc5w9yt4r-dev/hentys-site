@@ -27,5 +27,16 @@
   "iphone": {
     "version": "2.5.0",
     "note": "Updates come from the App Store (or TestFlight)."
+  },
+  "android": {
+    "version": "2.5.0",
+    "build": 1,
+    "note": "Installed from the APK on the website, not Google Play.",
+    "apk": {
+      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.5.0-Android.apk",
+      "name": "MyMotorcycleMaintenance-2.5.0-Android.apk",
+      "sha256": "b936b821f70acc48d89a8e14950fd408264c1743d9c65039fbae921e632a77e1",
+      "size": 7132948
+    }
   }
 }
