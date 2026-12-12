@@ -138,62 +138,93 @@
       "iphone": "Settings › About shows your version."
     }
   ],
-  "history": [
+  "whats_new": [
     {
       "version": "2.5.0",
-      "notes": "Help & how-to: a searchable guide (F1, the sidebar, or Settings › About & updates › Help). 14 more manufacturer schedules - BMW R 1250 RT and R 1300 GS, Yamaha MT-07, MT-09, MT-125 and NMAX 125, Honda CB125F, PCX125, GB350, NC750X and CB750 Hornet, Triumph Speed 400 and Trident 660, and Kawasaki Z900. Settings › This bike buttons no longer get squeezed."
+      "items": [
+        "A built-in Help & how-to guide you can search",
+        "14 more manufacturer schedules, including the BMW R 1250 RT and Yamaha's MT range",
+        "Bike settings tidied up so every button is easy to reach"
+      ]
     },
     {
       "version": "2.4.1",
-      "notes": "A Support the app link (Settings › About & updates and the About window) for anyone who'd like to make a donation. The app stays free."
+      "items": [
+        "An optional Support the app link - the app stays free"
+      ]
     },
     {
       "version": "2.4.0",
-      "notes": "Checks online for new versions (once a day, or Settings › About & updates › Check for updates), with one click to download and install. Mac, Windows and iPhone now share version numbers: anything on 2.4 works with anything else on 2.4. About shows the sync format."
+      "items": [
+        "The app tells you when there's a new version and installs it in one click",
+        "Mac, Windows and iPhone versions now share version numbers, so you can see they match"
+      ]
     },
     {
       "version": "2.3.0",
-      "notes": "Mac: a proper app on a disk image - drag it to Applications. The first time it opens, a short Setup lets you choose iCloud Drive sync (or keep everything on this Mac), daily reminders and the demo bike. The app finds or installs Python itself, and can uninstall itself from the app menu. Works with the new iPhone app."
+      "items": [
+        "Simple Mac install: drag the app to Applications",
+        "A quick set-up the first time you open it",
+        "Works with the new iPhone app"
+      ]
     },
     {
       "version": "2.2.0",
-      "notes": "Sync between computers: Macs on the same iCloud account (or computers sharing a synced folder) keep one garage up to date automatically, including deletions and paperwork."
+      "items": [
+        "Sync your garage between computers, including paperwork"
+      ]
     },
     {
       "version": "2.1.0",
-      "notes": "Dates are shown and entered in UK format (DD-MM-YYYY) throughout the app, reports and calendar. Choose another format in Settings › Preferences."
-    },
-    {
-      "version": "2.0.1",
-      "notes": "Fixed the Mac installer stopping with an \"unbound variable\" error on some Macs. Downloads are now named with the platform and version."
+      "items": [
+        "UK dates (DD-MM-YYYY) everywhere, or pick your own format"
+      ]
     },
     {
       "version": "2.0.0",
-      "notes": "Renamed to My Motorcycle Maintenance. Dealer paperwork, export/import a bike between computers (Mac or Windows) with automatic merging, iPhone logging and status via iCloud Drive (Mac), and a demo bike with four years of sample history."
+      "items": [
+        "New name: My Motorcycle Maintenance",
+        "Keep dealer paperwork with each bike",
+        "Move a bike between computers",
+        "A demo bike to try everything out"
+      ]
     },
     {
       "version": "1.5.0",
-      "notes": "Due dates in your calendar (Apple Calendar, Outlook or any .ics app), About window, automatic backup of your data before an update is applied."
+      "items": [
+        "Due dates in your calendar",
+        "Your data is backed up automatically before every update"
+      ]
     },
     {
       "version": "1.4.0",
-      "notes": "Windows 10/11 version with Start menu shortcuts, notifications and Task Scheduler reminders."
+      "items": [
+        "A Windows version"
+      ]
     },
     {
       "version": "1.3.0",
-      "notes": "Manufacturer schedules for the Honda CB500X, Honda ST1300 Pan European and Yamaha TDM900."
+      "items": [
+        "Schedules for the Honda CB500X, Honda ST1300 and Yamaha TDM900"
+      ]
     },
     {
       "version": "1.2.0",
-      "notes": "Multiple bikes: garage overview, per-bike schedules, service logs, mileage and reminders."
+      "items": [
+        "Keep several bikes in one garage"
+      ]
     },
     {
       "version": "1.1.0",
-      "notes": "Redesigned interface with sidebar navigation and light/dark mode."
+      "items": [
+        "A fresh look, with light and dark mode"
+      ]
     },
     {
       "version": "1.0.0",
-      "notes": "First release: service log, maintenance schedule, reminders, reports and daily notifications."
+      "items": [
+        "First release: service log, maintenance schedule, reminders, reports and notifications"
+      ]
     }
   ]
 }
