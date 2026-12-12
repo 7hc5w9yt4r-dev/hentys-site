@@ -30,12 +30,12 @@
   },
   "android": {
     "version": "2.5.0",
-    "build": 1,
+    "build": 2,
     "note": "Installed from the APK on the website, not Google Play.",
     "apk": {
       "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.5.0-Android.apk",
       "name": "MyMotorcycleMaintenance-2.5.0-Android.apk",
-      "sha256": "b936b821f70acc48d89a8e14950fd408264c1743d9c65039fbae921e632a77e1",
+      "sha256": "1e5aa3a5ce3c5f26315a2a70fca11ad9e67ab735c700bd1033f5cb247af7ab25",
       "size": 7132948
     }
   }
