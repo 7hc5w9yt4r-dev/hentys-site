@@ -53,8 +53,8 @@ const year = new Date().getFullYear();
 ---
 
 <Base
-  title="My Motorcycle Maintenance — for Mac, Windows, iPhone and Android"
-  description="A maintenance tracker for motorcycles: schedules, reminders, paperwork and a full service history for every bike you own. For Mac, Windows, iPhone and Android."
+  title="My Motorcycle Maintenance — for Mac, Windows, iPhone, iPad and Android"
+  description="A maintenance tracker for motorcycles: schedules, reminders, paperwork and a full service history for every bike you own. For Mac, Windows, iPhone, iPad and Android."
 >
   <div class="mm">
     <header class="mm-top">
@@ -65,7 +65,7 @@ const year = new Date().getFullYear();
         </a>
         <nav>
           <a href="#features">Features</a>
-          <a href="#iphone">Phone apps</a>
+          <a href="#iphone">Phone &amp; tablet apps</a>
           <a href="#get">Get it</a>
           <a href="/motorcycle-maintenance/help">Help</a>
           <a href="/">Craig Henty</a>
@@ -76,7 +76,7 @@ const year = new Date().getFullYear();
     <section class="mm-hero">
       <div class="mm-wrap mm-hero-grid">
         <div>
-          <p class="mm-kicker">Mac · Windows · iPhone · Android</p>
+          <p class="mm-kicker">Mac · Windows · iPhone · iPad · Android</p>
           <h1>Know exactly what your bike needs, and when.</h1>
           <p class="mm-lead">Service schedules, reminders, dealer paperwork and a full history for every bike in your garage — built by a rider who does his own spannering.</p>
           <a class="mm-btn mm-btn-blue" href="#get">Get the app</a>
@@ -129,14 +129,15 @@ const year = new Date().getFullYear();
           <img src="/motorcycle-maintenance/iphone-status-dark.jpg" alt="The same iPhone view in dark mode" width="390" height="844" loading="lazy" />
         </div>
         <div>
-          <p class="mm-kicker">{iphoneBeta ? 'iPhone beta' : 'iPhone'}{androidSoon ? ' · Android coming soon' : ' and Android'}</p>
+          <p class="mm-kicker">{iphoneBeta ? 'iPhone & iPad beta' : 'iPhone & iPad'}{androidSoon ? ' · Android coming soon' : ' and Android'}</p>
           <h2>Your garage, in the garage</h2>
           <p>See what’s due on each bike at a glance, log work as you do it, scan dealer paperwork with the camera and get reminder notifications.</p>
           <ul class="mm-ticks">
-            <li>Runs on iPhone and iPad, and syncs with your Mac through your own iCloud Drive</li>
+            <li>Runs on iPhone and iPad — no computer needed</li>
+            <li>Syncs any mix of devices through your own iCloud Drive: iPhone and iPad, iPhone and Mac, or all of them</li>
             <li>Light and dark appearance</li>
             <li>Reminders scheduled on the phone — nothing sent to a server</li>
-            <li>The Windows version is a desktop app and doesn’t pair with the iPhone</li>
+            <li>The Windows version is a desktop app and doesn’t pair with iPhone or iPad</li>
             <li>On Android, move a bike between phone and computer by exporting and importing its bike file</li>
           </ul>
         </div>
@@ -221,25 +222,25 @@ const year = new Date().getFullYear();
 
           <article class="mm-pc" data-os="iphone">
             <span class="mm-rec">For this device</span>
-            <h3>iPhone</h3>
-            <p class="mm-req">iOS 17 or later · works with the Mac app</p>
+            <h3>iPhone &amp; iPad</h3>
+            <p class="mm-req">iOS / iPadOS 17 or later · no computer needed</p>
             {iphoneBeta ? (
               <>
-                <a class="mm-dl" href={iphoneBeta} target="_blank" rel="noopener">Join the iPhone beta</a>
+                <a class="mm-dl" href={iphoneBeta} target="_blank" rel="noopener">Join the iPhone &amp; iPad beta</a>
                 <p class="mm-meta">Public beta · iPhone and iPad · free · through Apple’s TestFlight</p>
                 <details>
                   <summary>How to install</summary>
                   <ol>
-                    <li>On your iPhone, install Apple’s free <a href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener"><b>TestFlight</b></a> app from the App Store.</li>
-                    <li>Still on the iPhone, tap <b>Join the iPhone beta</b> above. TestFlight opens.</li>
+                    <li>On your iPhone or iPad, install Apple’s free <a href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener"><b>TestFlight</b></a> app from the App Store.</li>
+                    <li>On the same device, tap <b>Join the iPhone &amp; iPad beta</b> above. TestFlight opens. Do this on each iPhone and iPad you want it on.</li>
                     <li>Tap <b>Accept</b>, then <b>Install</b>. My Motorcycle Maintenance appears on your Home Screen with a small orange dot, which means it’s a beta.</li>
                     <li>Open it and allow notifications when asked, so you get reminders.</li>
                     <li><b>Just looking?</b> Tap <b>Try it out with a demo bike</b> to explore with sample services and reminders. Delete it from its Edit screen when you’re done.</li>
-                    <li><b>To sync</b> with your Mac or iPad, tap <b>Sync with my other devices</b> and choose <b>iCloud Drive</b> itself. Start on any device: the first one creates the folder.</li>
+                    <li><b>To sync</b> between your iPhone, iPad or Mac — any combination — tap <b>Sync with my other devices</b> and choose <b>iCloud Drive</b> itself. Start on any device: the first one creates the folder, and the others find it.</li>
                     <li><b>Updates</b> come through TestFlight. Turn on <b>Automatic Updates</b> in TestFlight to get each new version. Each beta version works for 90 days.</li>
-                    <li><b>Found a problem?</b> Take a screenshot in the app and TestFlight offers to send it to me with your comments, or <a href={testMail('iPhone beta feedback')}>email me</a>.</li>
+                    <li><b>Found a problem?</b> Take a screenshot in the app and TestFlight offers to send it to me with your comments, or <a href={testMail('iPhone & iPad beta feedback')}>email me</a>.</li>
                   </ol>
-                  <p class="mm-hash">It shares your garage with the Mac app through your own iCloud Drive. There’s no iPhone pairing for Windows.</p>
+                  <p class="mm-hash">It shares your garage between iPhones, iPads and Macs through your own iCloud Drive. A computer is optional. There’s no iPhone or iPad pairing for Windows.</p>
                 </details>
               </>
             ) : (
@@ -323,7 +324,7 @@ const year = new Date().getFullYear();
       (function () {
         var ua = navigator.userAgent || '';
         var os = /Android/.test(ua) ? 'android'
-          : /iPhone|iPod/.test(ua) ? 'iphone'
+          : (/iPhone|iPod|iPad/.test(ua) || (/Macintosh/.test(ua) && 'ontouchend' in document)) ? 'iphone'
           : /Windows/.test(ua) ? 'windows'
           : (/Macintosh/.test(ua) && !('ontouchend' in document)) ? 'mac' : '';
         var card = os && document.querySelector('.mm-pc[data-os="' + os + '"]');

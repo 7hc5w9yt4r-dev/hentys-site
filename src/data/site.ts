@@ -52,9 +52,9 @@ export const work: Project[] = [
   },
   {
     title: 'My Motorcycle Maintenance',
-    label: 'Mac, Windows, iPhone and Android',
+    label: 'Mac, Windows, iPhone, iPad and Android',
     description:
-      'Service schedules, reminders and records for every bike in the garage. On the Mac it pairs with an iPhone app through iCloud, there’s an Android app you install from the website, and on Windows it’s a desktop app.',
+      'Service schedules, reminders and records for every bike in the garage. The iPhone and iPad app syncs between your devices through iCloud, with or without a Mac, there’s an Android app you install from the website, and on Windows it’s a desktop app.',
     link: { text: 'Find out more', href: '/motorcycle-maintenance' },
   },
 ];
