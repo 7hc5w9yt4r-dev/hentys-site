@@ -17,7 +17,9 @@ const apk = android.apk;
 // The iPhone app is in public beta through Apple's TestFlight; set iphoneBeta to '' to show "Coming soon" instead.
 const iphoneBeta = 'https://testflight.apple.com/join/RnxXr7N1';
 // The Android app shows "Coming soon" until it's ready. Set to false to show the APK download again.
-const androidSoon = true;
+const androidSoon = false;
+// While true, the Android download is labelled as a public beta (APK direct install, not Google Play).
+const androidBeta = true;
 const donate = update.donate?.url?.startsWith('https://') ? update.donate.url : '';
 const kb = (n) => (n >= 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.round(n / 1024)} KB`);
 const released = desktop.released
@@ -129,7 +131,7 @@ const year = new Date().getFullYear();
           <img src="/motorcycle-maintenance/iphone-status-dark.jpg" alt="The same iPhone view in dark mode" width="390" height="844" loading="lazy" />
         </div>
         <div>
-          <p class="mm-kicker">{iphoneBeta ? 'iPhone & iPad beta' : 'iPhone & iPad'}{androidSoon ? ' · Android coming soon' : ' and Android'}</p>
+          <p class="mm-kicker">{iphoneBeta ? 'iPhone & iPad beta' : 'iPhone & iPad'}{androidSoon ? ' · Android coming soon' : androidBeta ? ' · Android beta' : ' and Android'}</p>
           <h2>Your garage, in the garage</h2>
           <p>See what’s due on each bike at a glance, log work as you do it, scan dealer paperwork with the camera and get reminder notifications.</p>
           <ul class="mm-ticks">
@@ -264,20 +266,22 @@ const year = new Date().getFullYear();
             ) : (
               <>
                 {apk ? (
-                  <a class="mm-dl" href={apk.url} download type="application/vnd.android.package-archive">Download for Android</a>
+                  <a class="mm-dl" href={apk.url} download type="application/vnd.android.package-archive">{androidBeta ? 'Download the Android beta' : 'Download for Android'}</a>
                 ) : (
                   <a class="mm-dl mm-dl-ghost" href={testMail('Android testing')}>Ask for the Android version</a>
                 )}
-                <p class="mm-meta">{apk ? `Version ${android.version} · APK file · ${kb(apk.size)}` : 'Being prepared'}</p>
+                <p class="mm-meta">{apk ? `${androidBeta ? 'Public beta · ' : ''}Version ${android.version} · APK file · ${kb(apk.size)}` : 'Being prepared'}</p>
                 <details>
                   <summary>How to install</summary>
                   <ol>
-                    <li>On your phone, tap <b>Download for Android</b>. If Chrome warns about the file, tap <b>Download anyway</b>.</li>
+                    <li>On your phone, tap <b>{androidBeta ? 'Download the Android beta' : 'Download for Android'}</b>. If Chrome warns about the file, tap <b>Download anyway</b>.</li>
                     <li>Tap <b>Open</b> when it’s downloaded, or find it in the <b>Files</b> app under <b>Downloads</b>.</li>
                     <li>If asked, tap <b>Settings</b>, turn on <b>Allow from this source</b>, then go back.</li>
                     <li>Tap <b>Install</b>. If Play Protect doesn’t recognise the app, tap <b>More details › Install anyway</b>. This is because it isn’t from Google Play.</li>
                     <li>Open the app and allow notifications for reminders.</li>
                     <li><b>To update:</b> install the new version over the old one. Your bikes are kept. Don’t uninstall first, as that deletes them.</li>
+                    <li><b>Had the very first test version (12 December)?</b> That one can’t be updated: export each bike first (open the bike › ⋮ › Export this bike), uninstall it, install this one, then Settings › Import a bike file.</li>
+                    {androidBeta && <li><b>Found a problem?</b> <a href={testMail('Android beta feedback')}>Email me</a> with what you tapped and a screenshot if you can.</li>}
                   </ol>
                   {apk?.sha256 && <p class="mm-hash">SHA-256: <code>{apk.sha256}</code></p>}
                 </details>
