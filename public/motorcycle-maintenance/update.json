@@ -8,20 +8,20 @@
     "label": "Support the app"
   },
   "desktop": {
-    "version": "2.5.0",
-    "released": "2026-12-11",
-    "notes": "Help & how-to: a searchable guide (F1, the sidebar, or Settings › About & updates › Help). 14 more manufacturer schedules - BMW R 1250 RT and R 1300 GS, Yamaha MT-07, MT-09, MT-125 and NMAX 125, Honda CB125F, PCX125, GB350, NC750X and CB750 Hornet, Triumph Speed 400 and Trident 660, and Kawasaki Z900. Settings › This bike buttons no longer get squeezed.",
+    "version": "2.6.0",
+    "released": "2026-12-13",
+    "notes": "Parts list: keep each bike's parts with their part numbers, spec, quantity and where to buy them - copy the list to order, and print it with the new Parts list report. Parts travel in bike files and sync with the iPhone, iPad and Android apps, which can now make reports too.",
     "mac": {
-      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.5.0-Mac.dmg",
-      "name": "MyMotorcycleMaintenance-2.5.0-Mac.dmg",
-      "sha256": "fde84ee3070b5411a4f35095bd09962e2cecf71c0a5b55a17dd83c26977e2537",
-      "size": 502541
+      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.6.0-Mac.dmg",
+      "name": "MyMotorcycleMaintenance-2.6.0-Mac.dmg",
+      "sha256": "903cd22382793556402295792839aaa8ac8a20c8664f873118b6e41887ce3bfd",
+      "size": 681028
     },
     "windows": {
-      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.5.0-Windows.zip",
-      "name": "MyMotorcycleMaintenance-2.5.0-Windows.zip",
-      "sha256": "b357cae51f7893ae1c492a9f9fcc07c13c61dc431a20e084d38e797e4f086100",
-      "size": 229447
+      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.6.0-Windows.zip",
+      "name": "MyMotorcycleMaintenance-2.6.0-Windows.zip",
+      "sha256": "0f1ebbace19a98ac4054c5301391217d2064fb67860af4c51e9d7c081dd878c9",
+      "size": 304763
     }
   },
   "iphone": {
