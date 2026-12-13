@@ -30,7 +30,7 @@
       "keywords": "start begin first new setup quick tour overview",
       "text": "My Motorcycle Maintenance keeps a record of everything you do to your bikes and tells you when the next job is due.\n\n1. Add your bike and pick its manufacturer schedule.\n2. Enter the odometer reading now and then - the app uses it to work out what's due.\n3. Each time work is done, log a service and tick the schedule items it covered.\n4. Add reminders for dates such as MOT, insurance and road tax.",
       "desktop": "Want to look around first? Settings › Try it out › Add demo bike adds a bike with four years of sample history. Remove it again from the same place.",
-      "iphone": "Already using the app on a Mac or PC? See \"Syncing with your Mac or PC\" so your whole garage appears on the iPhone.",
+      "iphone": "Want to look around first? Tap \"Try it out with a demo bike\" on the empty Garage, or Settings › Try it out › Add a demo bike. Delete it from its Edit screen when you're done. Already using the app on a Mac or PC? See \"Syncing with your Mac or PC\" so your whole garage appears on the iPhone.",
       "android": "Already using the app on a PC or Mac? Export each bike there (Settings › This bike › Export this bike…), send the file to your phone and open it with Settings › Import a bike file."
     },
     {
@@ -108,9 +108,9 @@
     {
       "title": "Syncing with your Mac or PC",
       "keywords": "sync iphone icloud onedrive dropbox folder share devices computers mac windows",
-      "text": "Sync keeps one garage on all your devices - bikes, services, mileage, reminders and paperwork, including deletions. Each device keeps its own copy and changes are merged automatically through a shared folder: iCloud Drive › My Motorcycle Maintenance between Macs and iPhones, or a OneDrive or Dropbox folder between PCs.\n\nKeep every device up to date. About shows each app's sync format - devices with the same sync format can sync.",
+      "text": "Sync keeps one garage on all your devices - bikes, services, mileage, reminders and paperwork, including deletions. Each device keeps its own copy and changes are merged automatically through a shared folder: iCloud Drive › My Motorcycle Maintenance between Macs, iPhones and iPads, or a OneDrive or Dropbox folder between PCs.\n\nKeep every device up to date. About shows each app's sync format - devices with the same sync format can sync.",
       "desktop": "Settings › Sync between computers › Turn on. For an iPhone, also see Settings › iPhone › iPhone set-up guide.",
-      "iphone": "Turn on Settings › Sync between computers on your Mac first. Then on the iPhone go to Settings › Sync with your Mac › Turn on, and choose iCloud Drive › My Motorcycle Maintenance.",
+      "iphone": "Go to Settings › Sync with your other devices › Turn on. In the folder browser, choose iCloud Drive itself and tap Open. Do the same on each iPhone and iPad (and turn on Settings › Sync between computers on a Mac). You can start on any device: the first one creates the My Motorcycle Maintenance folder and the others find it.",
       "android": "Automatic sync isn't on Android yet. To move a bike between your phone and a computer, export it on one (Android: open the bike, tap ⋮ › Export this bike) and import the file on the other."
     },
     {
