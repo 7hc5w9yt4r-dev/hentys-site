@@ -1,5 +1,5 @@
 {
-  "version": "2.5.0",
+  "version": "2.6.0",
   "schedules": [
     "BMW R 1250 GS / GS Adventure",
     "BMW R 1250 RT",
@@ -90,6 +90,14 @@
       "android": "Open the bike › Paperwork, tap +, then Take photo or Choose photo or PDF."
     },
     {
+      "title": "Parts and part numbers",
+      "keywords": "parts part number numbers order buy oil filter brake pads spec supplier quantity tyre chain",
+      "text": "Keep a list of the parts each bike uses - oil, filters, brake pads, tyres - with their part numbers, so ordering is easy.\n\nFor each part you can add its position (for example Front or Rear brake pads), one or more part numbers (one per line, such as the maker's number and an alternative), the spec (e.g. 5W-40 fully synthetic), the quantity, where to buy it and why it's needed. Link it to a schedule item to see what it's for. Always check part numbers against your bike's parts catalogue.",
+      "desktop": "Open the Parts page. Click \"+ Add part\", or double-click a part to change it. Copy list puts the whole list on the clipboard to paste into an email or a parts website. Reports › Parts list prints it.",
+      "iphone": "Open a bike and tap Parts, then + to add one. Tap a part to change it, swipe left to delete, or touch and hold to copy its numbers. The ⋯ menu shares or copies the whole list. Reports › Parts list prints it.",
+      "android": "Open a bike and tap Parts, then + to add one. Tap a part to change it, copy its numbers or delete it. The Share button sends the whole list by email or message. Reports › Parts list prints it."
+    },
+    {
       "title": "Notifications",
       "keywords": "notification alert daily check reminder badge notify time",
       "text": "The app can tell you when reminders come up and when schedule items fall due.",
@@ -115,11 +123,11 @@
     },
     {
       "title": "Reports and printing",
-      "keywords": "report print pdf csv export history cost summary sell sale",
+      "keywords": "report reports print printing pdf csv export history cost summary sell sale share parts list",
       "text": "Reports give a printable summary of a bike's history - handy when you sell it.",
       "desktop": "Reports page: choose a report and a period, then click Create report. It opens in your browser, where you can print it or save it as a PDF. \"Export service history (CSV)…\" gives a spreadsheet.",
-      "iphone": "Reports are made in the Mac and Windows app.",
-      "android": "Reports are made in the Mac and Windows app."
+      "iphone": "Open a bike and tap Reports. Choose a report, the period and (with more than one bike) this bike or all bikes, then tap Create report. It opens as a PDF: tap the Share button to print it, save it to Files or send it. Export service history (CSV) makes a spreadsheet.",
+      "android": "Open a bike and tap Reports. Choose a report, the period and (with more than one bike) this bike or all bikes, then tap Print or save as PDF. Android's print screen shows a preview: choose Save as PDF to keep a copy, or pick a printer. Export service history (CSV) makes a spreadsheet."
     },
     {
       "title": "Calendar",
