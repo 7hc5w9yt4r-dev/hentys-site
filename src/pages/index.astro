@@ -9,7 +9,19 @@ const initials = site.name
   .join('');
 ---
 
-<Base title={`${site.name} — ${site.role}`} description={site.tagline}>
+<Base
+  title={`${site.name} — ${site.role}`}
+  description={site.tagline}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: site.name,
+    jobTitle: site.role,
+    worksFor: { '@type': 'Organization', name: site.organisation },
+    url: 'https://craig.hentys.uk/',
+    ...(site.photo ? { image: new URL(site.photo, 'https://craig.hentys.uk').href } : {}),
+  }}
+>
   <nav class="nav wrap" aria-label="Main">
     <a class="mark mono" href="/" aria-label={site.name}>CH</a>
     <ul>
@@ -31,7 +43,7 @@ const initials = site.name
     <figure class="portrait">
       {
         site.photo ? (
-          <img src={site.photo} alt={`Portrait of ${site.name}`} width="600" height="750" />
+          <picture><source srcset={site.photo.replace(/\.jpg$/, '.webp')} type="image/webp" /><img src={site.photo} alt={`Portrait of ${site.name}`} width="600" height="750" /></picture>
         ) : (
           <div class="portrait-empty" aria-hidden="true">{initials}</div>
         )
