@@ -26,6 +26,8 @@ const year = new Date().getFullYear();
 <Base
   title="Help & how-to — My Motorcycle Maintenance"
   description="How to use My Motorcycle Maintenance on Mac, Windows, iPhone, iPad and Android: adding bikes, manufacturer schedules, logging services, reminders, sync and backups."
+  image="/motorcycle-maintenance/og-image.jpg"
+  touchIcon="/motorcycle-maintenance/apple-touch-icon.png"
 >
   <div class="mm">
     <header class="mm-top">
@@ -35,9 +37,9 @@ const year = new Date().getFullYear();
           <b>My Motorcycle Maintenance</b>
         </a>
         <nav>
-          <a href="/motorcycle-maintenance">The app</a>
-          <a href="/motorcycle-maintenance#get">Get it</a>
-          <a href="/">Craig Henty</a>
+          <a class="mm-nav-wide" href="/motorcycle-maintenance">The app</a>
+          <a class="mm-nav-get" href="/motorcycle-maintenance#get">Get it</a>
+          <a class="mm-nav-wide" href="/">Craig Henty</a>
         </nav>
       </div>
     </header>
@@ -138,7 +140,7 @@ const year = new Date().getFullYear();
     --line: #e3e6eb;
     background: var(--page);
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter Variable', 'Inter', 'Segoe UI', Helvetica, Arial, sans-serif;
     font-size: 17px;
     line-height: 1.6;
     min-height: 100vh;
@@ -192,7 +194,14 @@ const year = new Date().getFullYear();
     .mm-help { grid-template-columns: 1fr; }
     .mm-toc { position: static; }
     .mm-head h1 { font-size: 32px; }
-    .mm-topbar nav { display: none; }
+    .mm-topbar nav { gap: 16px; align-items: center; }
+    .mm-topbar nav .mm-nav-wide { display: none; }
+    .mm-topbar nav a { white-space: nowrap; }
+    .mm .mm-topbar nav .mm-nav-get { background: var(--blue); color: #fff; padding: 8px 14px; border-radius: 8px; font-weight: 650; }
+    .mm-brand b { font-size: 16px; }
+  }
+  @media (max-width: 420px) {
+    .mm-topbar nav a:not(.mm-nav-get) { display: none; }
     .mm-topics article { padding: 20px; }
   }
 </style>
