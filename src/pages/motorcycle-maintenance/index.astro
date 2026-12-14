@@ -111,7 +111,7 @@ const jsonLd = {
             <li><span class="dot ok"></span>On track</li>
           </ul>
         </div>
-        <picture><source srcset="/motorcycle-maintenance/mac-dashboard.webp" type="image/webp" /><img class="mm-shot" fetchpriority="high" src="/motorcycle-maintenance/mac-dashboard.png" alt="The Dashboard in My Motorcycle Maintenance for Mac, showing overdue and due-soon items for a BMW R 1250 GS Adventure" width="1600" height="1000" /></picture>
+        <picture><source media="(max-width: 620px)" srcset="/motorcycle-maintenance/iphone-status.webp" type="image/webp" width="390" height="844" /><source media="(max-width: 620px)" srcset="/motorcycle-maintenance/iphone-status.jpg" width="390" height="844" /><source srcset="/motorcycle-maintenance/mac-dashboard.webp" type="image/webp" /><img class="mm-shot" fetchpriority="high" src="/motorcycle-maintenance/mac-dashboard.png" alt="The Dashboard in My Motorcycle Maintenance for Mac, showing overdue and due-soon items for a BMW R 1250 GS Adventure" width="1600" height="1000" /></picture>
       </div>
     </section>
 
@@ -146,8 +146,8 @@ const jsonLd = {
     <section id="iphone" class="mm-band">
       <div class="mm-wrap mm-split">
         <div class="mm-phones">
-          <picture><source srcset="/motorcycle-maintenance/iphone-status.webp" type="image/webp" /><img src="/motorcycle-maintenance/iphone-status.jpg" alt="iPhone view in light mode, listing maintenance items with status labels" width="390" height="844" loading="lazy" /></picture>
-          <picture><source srcset="/motorcycle-maintenance/iphone-status-dark.webp" type="image/webp" /><img src="/motorcycle-maintenance/iphone-status-dark.jpg" alt="The same iPhone view in dark mode" width="390" height="844" loading="lazy" /></picture>
+          <picture><source srcset="/motorcycle-maintenance/iphone-status-dark.webp" type="image/webp" /><img src="/motorcycle-maintenance/iphone-status-dark.jpg" alt="The iPhone app in dark mode, listing a bike's maintenance items with status labels" width="390" height="844" loading="lazy" /></picture>
+          <picture><source srcset="/motorcycle-maintenance/android-bike.webp" type="image/webp" /><img src="/motorcycle-maintenance/android-bike.jpg" alt="The Android app showing a bike's mileage and the jobs that need attention" width="390" height="866" loading="lazy" /></picture>
         </div>
         <div>
           <p class="mm-kicker">{iphoneBeta ? 'iPhone & iPad beta' : 'iPhone & iPad'}{androidSoon ? ' · Android coming soon' : androidBeta ? ' · Android beta' : ' and Android'}</p>
@@ -193,9 +193,46 @@ const jsonLd = {
       </div>
     </section>
 
+    <section id="faq" class="mm-section mm-faq">
+      <div class="mm-wrap">
+        <h2>Questions people ask</h2>
+        <div class="mm-faq-list">
+          <details>
+            <summary>Is it really free?</summary>
+            <p>Yes. There are no ads, no in-app purchases and no subscription, and every feature is free for good. If you’d like to say thanks there’s an optional donation, but it’s never expected.</p>
+          </details>
+          <details>
+            <summary>Where is my data kept?</summary>
+            <p>On your own devices. There’s no account to create and nothing is sent to me. If you turn on sync, it goes through your own iCloud Drive (Mac, iPhone and iPad) or your own OneDrive or Dropbox folder (between PCs). The apps only contact this website to check for new versions.</p>
+          </details>
+          <details>
+            <summary>Does it work without an internet connection?</summary>
+            <p>Yes. Everything works offline. You only need a connection to download the app, check for updates and sync.</p>
+          </details>
+          <details>
+            <summary>My bike isn’t on the list. Can I still use it?</summary>
+            <p>Yes. Start from the generic chain-drive or shaft/belt-drive schedule and set the intervals from your owner’s manual. Every schedule can be edited, and you can add your own jobs. <a href="#bikes">See the bikes with a built-in schedule</a>.</p>
+          </details>
+          <details>
+            <summary>Can I bring in my old records?</summary>
+            <p>There’s no import from a spreadsheet. The quickest way is to add your bike, then log the most recent time each job was done. The app works out what’s due next from there. You can add older history whenever you like.</p>
+          </details>
+          <details>
+            <summary>Can I use it on my phone and my computer?</summary>
+            <p>Yes. Macs, iPhones and iPads sync automatically through iCloud Drive, and PCs sync through a shared folder. Android doesn’t sync automatically yet: you move a bike between phone and computer by exporting and importing its bike file.</p>
+          </details>
+          <details>
+            <summary>What happens to my records when I sell the bike?</summary>
+            <p>Print or save a full report to hand to the buyer: the schedule status, service history, costs, paperwork and parts. You can also export the bike as a file if the new owner uses the app.</p>
+          </details>
+        </div>
+        <p class="mm-note">Anything else? See <a href="/motorcycle-maintenance/help">Help &amp; how-to</a> or email <a href={testMail('Question')}>{site.email}</a>.</p>
+      </div>
+    </section>
+
     <section id="get" class="mm-get">
       <div class="mm-wrap">
-        <p class="mm-badge">Now testing · version {desktop.version}{released && ` · ${released}`}</p>
+        <p class="mm-badge">Latest version {desktop.version}{released && ` · ${released}`}</p>
         <h2>Get the app</h2>
         <p class="mm-get-lead">Choose your device. It’s free, with no ads and no in-app purchases, and every feature stays free for good. Once it’s installed, the Mac and Windows apps keep themselves up to date.</p>
 
@@ -488,6 +525,11 @@ const jsonLd = {
   .mm-bikes ul { list-style: none; padding: 0; margin: 0 0 10px; color: #374151; font-size: 15px; }
   .mm-bikes p { color: var(--muted); font-size: 15px; margin: 8px 0 0; }
 
+  .mm-faq-list { max-width: 820px; margin-top: 8px; }
+  .mm-faq-list details { border-top: 1px solid var(--line); padding: 16px 0; }
+  .mm-faq-list details:last-child { border-bottom: 1px solid var(--line); }
+  .mm-faq-list summary { cursor: pointer; font-weight: 650; font-size: 18px; color: var(--ink); }
+  .mm-faq-list p { margin: 10px 0 0; color: #374151; max-width: 720px; }
   .mm-new { background: #fff; border-bottom: 1px solid var(--line); }
   .mm-new-list { list-style: none; padding: 0; margin: 0; max-width: 820px; }
   .mm-new-list > li { display: grid; grid-template-columns: 76px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
@@ -517,6 +559,10 @@ const jsonLd = {
   @media (min-width: 620px) and (max-width: 900px) {
     .mm-cards, .mm-plat { grid-template-columns: repeat(2, 1fr); }
     .mm-plat { gap: 18px; align-items: stretch; grid-auto-rows: 1fr; }
+  }
+  /* Phones: the hero shows the iPhone screenshot, framed like a phone */
+  @media (max-width: 620px) {
+    .mm-shot { max-width: 250px; margin: 0 auto; border-radius: 34px; border: 8px solid #222b3d; }
   }
   @media (max-width: 420px) {
     .mm-topbar nav a:not(.mm-nav-get) { display: none; }
