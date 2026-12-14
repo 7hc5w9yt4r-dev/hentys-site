@@ -164,6 +164,15 @@
   ],
   "whats_new": [
     {
+      "version": "2.6.0",
+      "items": [
+        "A parts list for each bike: part numbers, spec, quantity and where to buy, ready to copy when you order",
+        "A new Parts list report to print or save",
+        "Reports and printing on iPhone, iPad and Android too",
+        "The Android app is out as a public beta"
+      ]
+    },
+    {
       "version": "2.5.0",
       "items": [
         "A built-in Help & how-to guide you can search",
