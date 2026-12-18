@@ -8,34 +8,34 @@
     "label": "Support the app"
   },
   "desktop": {
-    "version": "2.6.0",
-    "released": "2026-12-13",
-    "notes": "Parts list: keep each bike's parts with their part numbers, spec, quantity and where to buy them - copy the list to order, and print it with the new Parts list report. Parts travel in bike files and sync with the iPhone, iPad and Android apps, which can now make reports too.",
+    "version": "2.7.0",
+    "released": "2026-12-18",
+    "notes": "Quicker logging: overdue and due-soon items come first in the Log service checklist, and leaving Work done blank uses the ticked items as the title. On iPhone, iPad and Android, tap a due item to log it as done with it already ticked; on iPhone, swipe right on it and tap Done to log it in one go.",
     "mac": {
-      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.6.0-Mac.dmg",
-      "name": "MyMotorcycleMaintenance-2.6.0-Mac.dmg",
-      "sha256": "903cd22382793556402295792839aaa8ac8a20c8664f873118b6e41887ce3bfd",
-      "size": 681028
+      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.7.0-Mac.dmg",
+      "name": "MyMotorcycleMaintenance-2.7.0-Mac.dmg",
+      "sha256": "5e9de8e3c103b1a7fbfd12a8e5a4fa0badc53ec4d53849f73410e7013658c5d4",
+      "size": 681967
     },
     "windows": {
-      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.6.0-Windows.zip",
-      "name": "MyMotorcycleMaintenance-2.6.0-Windows.zip",
-      "sha256": "0f1ebbace19a98ac4054c5301391217d2064fb67860af4c51e9d7c081dd878c9",
-      "size": 304763
+      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.7.0-Windows.zip",
+      "name": "MyMotorcycleMaintenance-2.7.0-Windows.zip",
+      "sha256": "e6c7220f3d938808378462ada7e6aa4a4ad3a7e6dbdcb6d66830593e17a37b70",
+      "size": 305674
     }
   },
   "iphone": {
-    "version": "2.6.0",
+    "version": "2.7.0",
     "note": "Updates come from the App Store (or TestFlight)."
   },
   "android": {
-    "version": "2.6.0",
-    "build": 6,
+    "version": "2.7.0",
+    "build": 7,
     "note": "Installed from the APK on the website, not Google Play.",
     "apk": {
-      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.6.0-Android.apk",
-      "name": "MyMotorcycleMaintenance-2.6.0-Android.apk",
-      "sha256": "7d5a858bd438d2aa2731a09c308dd08068db4323c43581f99d68316537d322cc",
+      "url": "https://craig.hentys.uk/motorcycle-maintenance/downloads/MyMotorcycleMaintenance-2.7.0-Android.apk",
+      "name": "MyMotorcycleMaintenance-2.7.0-Android.apk",
+      "sha256": "3a9c727d21886dead228b39721b233ae871900989f772873bf34594f2fe35430",
       "size": 7182100
     }
   }
