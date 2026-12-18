@@ -1,5 +1,5 @@
 {
-  "version": "2.6.0",
+  "version": "2.7.0",
   "schedules": [
     "BMW R 1250 GS / GS Adventure",
     "BMW R 1250 RT",
@@ -60,10 +60,10 @@
     {
       "title": "Logging a service",
       "keywords": "log service mark done record work job cost parts receipt history",
-      "text": "Log every job, big or small: the date, odometer reading, what was done, who did it, parts and cost. Tick the schedule items the job covered - that resets their countdown.\n\nA service's odometer reading also counts as a mileage reading.",
+      "text": "Log every job, big or small: the date, odometer reading, what was done, who did it, parts and cost. Tick the schedule items the job covered - that resets their countdown. Overdue and due-soon items are listed first. If you leave Work done blank, the ticked items are used as the title.\n\nA service's odometer reading also counts as a mileage reading. Dates in the future can't be used.",
       "desktop": "Dashboard › + Log service, or Service log › + Add service. On the Schedule page, select an item and click Mark done… to log it with that item already ticked. Double-click a service to edit it.",
-      "iphone": "Open the bike and tap Log service, or open Service log and tap +. Tap a service to edit it.",
-      "android": "Open the bike and tap Log service, or open Service log and tap +. Tap a service to edit it."
+      "iphone": "Open the bike and tap Log service, or open Service log and tap +. Quickest: tap an item under Needs attention (or on the Due tab) to log it as done with it already ticked, or swipe right on it and tap Done to log it today at the current mileage. Tap a service to edit it.",
+      "android": "Open the bike and tap Log service, or open Service log and tap +. Quickest: tap an item under Needs attention (or on the Due tab) to log it as done with it already ticked. Tap a service to edit it."
     },
     {
       "title": "Mileage and the odometer",
@@ -163,6 +163,15 @@
     }
   ],
   "whats_new": [
+    {
+      "version": "2.7.0",
+      "items": [
+        "Overdue and due-soon items are listed first when you log a service",
+        "Leave Work done blank and the ticked items become the title",
+        "On iPhone, iPad and Android: tap a due item to log it as done, already ticked",
+        "On iPhone: swipe right on a due item and tap Done to log it in one go"
+      ]
+    },
     {
       "version": "2.6.0",
       "items": [
