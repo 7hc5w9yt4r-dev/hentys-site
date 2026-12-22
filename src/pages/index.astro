@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { site, experience, work, cv, news } from '../data/site';
+import { site, experience, work, cv, news, notice } from '../data/site';
 
 const year = new Date().getFullYear();
 const initials = site.name
@@ -22,6 +22,26 @@ const initials = site.name
     ...(site.photo ? { image: new URL(site.photo, 'https://craig.hentys.uk').href } : {}),
   }}
 >
+  {
+    notice && (
+      <Fragment>
+        <aside class="notice" id="notice" aria-label={notice.title} data-until={notice.until} hidden>
+          <p class="wrap"><strong>{notice.title}</strong> <span>{notice.text}</span></p>
+        </aside>
+        <script is:inline>
+          (function () {
+            var el = document.getElementById('notice');
+            var until = Date.parse(el.dataset.until);
+            function update() { el.hidden = !(Date.now() < until); }
+            update();
+            // Also hide it on a page left open or reopened after the end time.
+            setInterval(update, 60000);
+            window.addEventListener('pageshow', update);
+          })();
+        </script>
+      </Fragment>
+    )
+  }
   <nav class="nav wrap" aria-label="Main">
     <a class="mark mono" href="/" aria-label={site.name}>CH</a>
     <ul>
