@@ -1,0 +1,15 @@
+// How Cloudflare publishes the site: the files Astro builds into dist, served as they are.
+// The craig.hentys.uk address is set in the Cloudflare dashboard, not here.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "hentys-site",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Needed for the preview build that runs on each pull request. It can stay empty.
+  "previews": {}
+}
