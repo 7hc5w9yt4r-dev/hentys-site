@@ -24,6 +24,13 @@ body {
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; color: var(--black); margin: 0; }
 a { color: var(--black); }
 
+/* Seasonal message */
+.notice { background: var(--black); color: #fff; text-align: center; }
+.notice p { padding-top: 0.9rem; padding-bottom: 0.9rem; line-height: 1.4; }
+.notice strong { font-family: var(--serif); font-size: 1.5rem; font-style: italic; font-weight: 500; margin-right: 0.75rem; }
+.notice span { font-size: 0.93rem; }
+@media (max-width: 760px) { .notice strong { display: block; margin: 0 0 0.15rem; } }
+
 /* Navigation */
 .nav {
   display: flex;

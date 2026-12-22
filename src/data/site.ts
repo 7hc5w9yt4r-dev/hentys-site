@@ -24,6 +24,14 @@ export const site = {
   disclaimer: 'Views expressed here are my own.',
 };
 
+// Seasonal message across the top of the homepage. It hides itself at the 'until' time
+// (midnight UK time as Boxing Day ends). Set to null to remove it.
+export const notice: { title: string; text: string; until: string } | null = {
+  title: 'Merry Christmas',
+  text: 'Wishing you a happy and peaceful Christmas. Thank you for visiting.',
+  until: '2026-12-27T00:00:00Z',
+};
+
 // Career, most recent first.
 export const experience: { years: string; role: string; where: string }[] = [
   { years: '2022 – now', role: 'Head of Historic Collections', where: 'London Ambulance Service' },
