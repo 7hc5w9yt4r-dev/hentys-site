@@ -1,5 +1,5 @@
 // A list of the site's pages for search engines. Add a line here when you add a page.
-const pages = ['/', '/motorcycle-maintenance/', '/motorcycle-maintenance/help/', '/motorcycle-maintenance/privacy/', '/my-eos/privacy/'];
+const pages = ['/', '/motorcycle-maintenance/', '/motorcycle-maintenance/help/', '/motorcycle-maintenance/privacy/', '/my-eos/', '/my-eos/privacy/'];
 
 export function GET() {
   const site = 'https://craig.hentys.uk';

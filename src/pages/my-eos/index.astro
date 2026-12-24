@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+const mail = `mailto:${site.email}?subject=${encodeURIComponent('My EOS - Help')}`;
+const year = new Date().getFullYear();
+---
+
+<Base title="Help & support — My EOS" description="How to use the My EOS break log app for iPhone, and how to get help.">
+  <nav class="nav wrap" aria-label="Main">
+    <a class="mark" href="/">{site.name}</a>
+    <ul>
+      <li><a href="/my-eos/privacy/">Privacy</a></li>
+    </ul>
+  </nav>
+
+  <main class="wrap legal">
+    <h1>My EOS help</h1>
+    <p class="kicker">A break log for iPhone · iOS 17 or later</p>
+
+    <p class="summary"><strong>Need help?</strong> Email <a href={mail}>{site.email}</a>. Please say which iPhone you have and what happened. Leave out your staff number and any work details.</p>
+
+    <h2>Record a break</h2>
+    <ol>
+      <li>On Entries, tap <b>Take photo of time</b> and photograph the clock or screen.</li>
+      <li>Check the RTB Time matches the photo, and change it if it doesn’t.</li>
+      <li>Choose Today, Yesterday or Other date, then the kind of break.</li>
+      <li>Enter your call sign, add a note if you want one, and tap <b>Save</b>.</li>
+    </ol>
+
+    <h2>Record without the camera</h2>
+    <p>On Entries, tap <b>+</b> at the top right. Choose a photo you already have, or enter the time by hand.</p>
+
+    <h2>Change or delete an entry</h2>
+    <p>Tap an entry to change it. To remove it, swipe it left and tap <b>Delete</b>.</p>
+
+    <h2>Make a report</h2>
+    <p>On Reports, choose Week, Month or Custom. Tap <b>Export</b> and choose PDF or Excel, then save it or send it. Tap outside the share pop-up to close it.</p>
+    <p>To leave the summary out of reports, turn off <b>Show summary in reports</b> in Settings.</p>
+
+    <h2>Common questions</h2>
+    <p><strong>The app read the wrong time, or none.</strong> Get closer, avoid glare and keep the time in focus. You can always correct the time before saving.</p>
+    <p><strong>I can’t save my entry.</strong> Choose a time and a kind of break, and enter a call sign with one letter and three numbers, such as X123. Each day can have only one entry, so if the day already has one, change or delete that first.</p>
+    <p><strong>The camera won’t open.</strong> On your iPhone, open Settings, find My EOS and turn on Camera.</p>
+    <p><strong>How do I change my name or staff number?</strong> In the app, go to Settings and tap <b>Change details</b>.</p>
+    <p><strong>Will I lose my entries if I delete the app?</strong> Yes. Entries are stored on your iPhone, and deleting the app deletes them. Export any reports you need first.</p>
+  </main>
+
+  <footer class="footer wrap">
+    <p>© {year} {site.name}</p>
+    <p><a href="/my-eos/privacy/">Privacy policy</a> · <a href="/">Home</a></p>
+  </footer>
+</Base>
