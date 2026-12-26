@@ -14,8 +14,8 @@ const win = desktop.windows;
 const iphone = update.iphone ?? {};
 const android = update.android ?? {};
 const apk = android.apk;
-// The iPhone app is in public beta through Apple's TestFlight; set iphoneBeta to '' to show "Coming soon" instead.
-const iphoneBeta = 'https://testflight.apple.com/join/RnxXr7N1';
+// The iPhone and iPad app on the App Store. No country in the link, so Apple opens each visitor's own store.
+const iphoneStore = 'https://apps.apple.com/app/id6846401967';
 // The Android app shows "Coming soon" until it's ready. Set to false to show the APK download again.
 const androidSoon = false;
 // While true, the Android download is labelled as a public beta (APK direct install, not Google Play).
@@ -150,7 +150,7 @@ const jsonLd = {
           <picture><source srcset="/motorcycle-maintenance/android-bike.webp" type="image/webp" /><img src="/motorcycle-maintenance/android-bike.jpg" alt="The Android app showing a bike's mileage and the jobs that need attention" width="390" height="866" loading="lazy" /></picture>
         </div>
         <div>
-          <p class="mm-kicker">{iphoneBeta ? 'iPhone & iPad beta' : 'iPhone & iPad'}{androidSoon ? ' · Android coming soon' : androidBeta ? ' · Android beta' : ' and Android'}</p>
+          <p class="mm-kicker">iPhone &amp; iPad{androidSoon ? ' · Android coming soon' : androidBeta ? ' · Android beta' : ' and Android'}</p>
           <h2>Your garage, in the garage</h2>
           <p>See what’s due on each bike at a glance, log work as you do it, scan dealer paperwork with the camera and get reminder notifications.</p>
           <ul class="mm-ticks">
@@ -282,32 +282,21 @@ const jsonLd = {
             <span class="mm-rec">For this device</span>
             <h3>iPhone &amp; iPad</h3>
             <p class="mm-req">iOS / iPadOS 17 or later · no computer needed</p>
-            {iphoneBeta ? (
-              <>
-                <a class="mm-dl" href={iphoneBeta} target="_blank" rel="noopener">Join the iPhone &amp; iPad beta</a>
-                <p class="mm-meta">Public beta · free · needs Apple’s free TestFlight app, and the link shows you how to get it</p>
-                <details>
-                  <summary>How to install</summary>
-                  <ol>
-                    <li>On your iPhone or iPad, install Apple’s free <a href="https://apps.apple.com/app/testflight/id899247664" target="_blank" rel="noopener"><b>TestFlight</b></a> app from the App Store.</li>
-                    <li>On the same device, tap <b>Join the iPhone &amp; iPad beta</b> above. TestFlight opens. Do this on each iPhone and iPad you want it on.</li>
-                    <li>Tap <b>Accept</b>, then <b>Install</b>. My Motorcycle Maintenance appears on your Home Screen with a small orange dot, which means it’s a beta.</li>
-                    <li>Open it and allow notifications when asked, so you get reminders.</li>
-                    <li><b>Just looking?</b> Tap <b>Try it out with a demo bike</b> to explore with sample services and reminders. Delete it from its Edit screen when you’re done.</li>
-                    <li><b>To sync</b> between your iPhone, iPad or Mac — any combination — tap <b>Sync with my other devices</b> and choose <b>iCloud Drive</b> itself. Start on any device: the first one creates the folder, and the others find it.</li>
-                    <li><b>Updates</b> come through TestFlight. Turn on <b>Automatic Updates</b> in TestFlight to get each new version. Each beta version works for 90 days.</li>
-                    <li><b>Found a problem?</b> Take a screenshot in the app and TestFlight offers to send it to me with your comments, or <a href={testMail('iPhone & iPad beta feedback')}>email me</a>.</li>
-                  </ol>
-                  <p class="mm-hash">It shares your garage between iPhones, iPads and Macs through your own iCloud Drive. A computer is optional. There’s no iPhone or iPad pairing for Windows.</p>
-                </details>
-              </>
-            ) : (
-              <>
-                <span class="mm-dl mm-dl-soon" aria-disabled="true">Coming soon</span>
-                <p class="mm-meta">Being tested and finished off</p>
-                <p class="mm-soon-note">Want to know when it’s ready? <a href={testMail('iPhone - tell me when it is ready')}>Email me</a>.</p>
-              </>
-            )}
+            <a class="mm-dl" href={iphoneStore} target="_blank" rel="noopener">Get it on the App Store</a>
+            <p class="mm-meta">Free · from Apple’s App Store</p>
+            <details>
+              <summary>How to install</summary>
+              <ol>
+                <li>On your iPhone or iPad, tap <b>Get it on the App Store</b> above, then tap <b>Get</b>. Do this on each iPhone and iPad you want it on.</li>
+                <li>Open it and allow notifications when asked, so you get reminders.</li>
+                <li><b>Just looking?</b> Tap <b>Try it out with a demo bike</b> to explore with sample services and reminders. Delete it from its Edit screen when you’re done.</li>
+                <li><b>To sync</b> between your iPhone, iPad or Mac — any combination — tap <b>Sync with my other devices</b> and choose <b>iCloud Drive</b> itself. Start on any device: the first one creates the folder, and the others find it.</li>
+                <li><b>Updates</b> come through the App Store.</li>
+                <li><b>Already have the TestFlight beta?</b> Install the App Store version over it. Don’t delete the beta first, as that deletes the bikes stored on that device.</li>
+                <li><b>Found a problem?</b> <a href={testMail('iPhone & iPad feedback')}>Email me</a> with what you tapped and a screenshot if you can.</li>
+              </ol>
+              <p class="mm-hash">It shares your garage between iPhones, iPads and Macs through your own iCloud Drive. A computer is optional. There’s no iPhone or iPad pairing for Windows.</p>
+            </details>
           </article>
           <article class="mm-pc" data-os="android">
             <span class="mm-rec">For this device</span>
