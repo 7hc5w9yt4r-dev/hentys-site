@@ -25,11 +25,11 @@ export const site = {
 };
 
 // Seasonal message across the top of the homepage. It hides itself at the 'until' time
-// (midnight UK time as Boxing Day ends). Set to null to remove it.
+// (midnight UK time as Sunday 3 January 2027 ends). Set to null to remove it.
 export const notice: { title: string; text: string; until: string } | null = {
-  title: 'Merry Christmas',
-  text: 'Wishing you a happy and peaceful Christmas. Thank you for visiting.',
-  until: '2026-12-27T00:00:00Z',
+  title: 'Happy New Year',
+  text: 'Wishing you a happy and healthy 2027. Thank you for visiting.',
+  until: '2027-01-04T00:00:00Z',
 };
 
 // Career, most recent first.
